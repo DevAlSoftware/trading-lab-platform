@@ -12,44 +12,57 @@ export function LessonList({
   completed: string[];
 }) {
   const remaining = course.totalLessons - course.lessons.length;
+
   return (
     <nav
       aria-label="Lecciones"
-      className="flex flex-[1_1_300px] flex-col rounded-card border border-linea bg-marea p-6"
+      className="flex flex-col gap-3 rounded-card border border-linea bg-marea p-5"
     >
-      <h2 className="mb-3.5 text-xl font-bold">Lecciones</h2>
-      <ol>
+      <div className="flex items-center justify-between px-1">
+        <h2 className="text-lg font-bold">Contenido del curso</h2>
+        <span className="text-xs text-bruma">
+          {completed.length}/{course.totalLessons}
+        </span>
+      </div>
+
+      <ol className="flex flex-col gap-1">
         {course.lessons.map((lesson, index) => {
           const done = completed.includes(lesson.id);
           const current = lesson.id === currentId;
           return (
-            <li key={lesson.id} className="border-t border-linea">
+            <li key={lesson.id}>
               <Link
                 href={`/cursos/${lesson.id}`}
                 aria-current={current ? "page" : undefined}
-                className="flex items-center gap-3 py-3 text-[15px]"
+                className={cn(
+                  "flex items-center gap-3 rounded-control px-3 py-2.5 text-sm transition-colors",
+                  current
+                    ? "bg-noche/80 font-semibold text-espuma"
+                    : "text-bruma hover:bg-noche/40 hover:text-espuma",
+                )}
               >
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "size-[22px] shrink-0 rounded-full",
+                    "size-5 shrink-0 rounded-full",
                     done && "bg-bahia",
                     !done && current && "border-[3px] border-lampara",
                     !done && !current && "border-2 border-linea",
                   )}
                 />
-                <span className={cn(current ? "font-semibold" : !done && "text-bruma")}>
+                <span>
                   {index + 1}. {lesson.title}
                 </span>
-                {done && <span className="sr-only">(hecha)</span>}
+                {done && <span className="sr-only">(completada)</span>}
               </Link>
             </li>
           );
         })}
       </ol>
+
       {remaining > 0 && (
-        <p className="border-t border-linea pt-2.5 text-sm text-bruma">
-          + {remaining} lecciones más · [DEFINIR cuáles son gratis]
+        <p className="border-t border-linea px-1 pt-3 text-xs text-bruma">
+          + {remaining} lecciones adicionales en preparación.
         </p>
       )}
     </nav>
