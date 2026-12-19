@@ -28,4 +28,4 @@ test/               pruebas (Vitest + Testing Library)
 ```
 
 Los colores, radios y fuentes son tokens en `app/globals.css`. `/identidad` muestra los
-componentes base y solo existe en desarrollo.
+tokens, la voz de la marca y los componentes base; solo existe en desarrollo.

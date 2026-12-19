@@ -28,16 +28,17 @@ Backend en Python 3.12 + FastAPI, en `backend/`:
 Limitaciones conocidas:
 - Sin datos reales todavía: la API usa datos SINTÉTICOS (sus resultados no significan nada).
 - Costos de los instrumentos de ejemplo: calibrar con el bróker real.
-- Front en construcción (ver abajo). Sin usuarios, base de datos, pagos ni IA integrada.
+- El front tiene datos simulados (ver abajo). Sin usuarios reales, base de datos, pagos ni IA integrada.
 
-## Front (`frontend/`, en construcción)
+## Front (`frontend/`)
 Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. La fuente de verdad visual es
-`BRIEF_FRONT.md` + `diseno-referencia/`; se avanza por los pasos del §8 del brief (hecho: pasos 1 a 6).
+`BRIEF_FRONT.md` + `diseno-referencia/`; se avanza por los pasos del §8 del brief (hecho: los 7 pasos).
 - `app/` rutas, `components/ui` y `components/layout` base, `features/<espacio>`, `lib/`.
 - Sesión y contador SIMULADOS en `lib/api` (localStorage); las rutas del panel van en `app/(panel)/`.
 - Nombres y textos de marca en `lib/brand.ts`; tokens de diseño en `app/globals.css`.
 - El Laboratorio usa la API real; si no responde muestra `lib/mocks/backtest.ts` como "datos de ejemplo".
-- Antes de dar algo por terminado: `npm run lint`, `typecheck`, `test` y `build`.
+- Antes de dar algo por terminado: `npm run format:check`, `lint`, `test`, `build` y `typecheck`
+  (el CI corre los mismos).
 
 ## Arquitectura (ver `docs/ARCHITECTURE.md`)
 Monolito modular en capas. Dependencias hacia adentro: `api -> application -> domain`.
@@ -70,7 +71,7 @@ Todo cambio de comportamiento del motor necesita una prueba nueva en `backend/te
 - No cambiar la arquitectura ni reescribir módulos sin explicar por qué antes.
 
 ## Qué sigue (en este orden)
-1. Front mínimo (Next.js + TypeScript) en `frontend/`: formulario para armar la estrategia,
+1. (HECHO) Front mínimo (Next.js + TypeScript) en `frontend/`: formulario para armar la estrategia,
    resultados (métricas, curva de capital, operaciones), avisos y disclaimer visibles.
    Debe consumir la API existente sin cambiar el motor. Habilitar CORS para http://localhost:3000
    (ya está en la configuración por defecto).
