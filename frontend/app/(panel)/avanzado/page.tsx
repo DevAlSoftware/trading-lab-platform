@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/layout/ComingSoon";
+import { WatchTower } from "@/features/avanzado/WatchTower";
+import { getPanelSummary } from "@/lib/api/panel";
+import { getWatchBoard } from "@/lib/api/watch";
 
-export const metadata: Metadata = { title: "La Vigía · Avanzado" };
+export const metadata: Metadata = { title: "La Vigía" };
 
-export default function Page() {
-  return <ComingSoon title="La Vigía · Avanzado" notice="watch" />;
+export default async function Page() {
+  const [board, { limits }] = await Promise.all([getWatchBoard(), getPanelSummary()]);
+  return <WatchTower board={board} limits={limits} />;
 }
