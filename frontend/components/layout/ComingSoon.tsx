@@ -1,14 +1,13 @@
 import { RiskNotice } from "@/components/ui/RiskNotice";
-import { PublicNav } from "./PublicNav";
+import type { RISK_TEXT } from "@/lib/brand";
 
-/** Pantalla provisional para las rutas de pasos que faltan. */
-export function ComingSoon({ title }: { title: string }) {
+/** Pantalla provisional (dentro del panel) para las zonas de pasos que faltan. */
+export function ComingSoon({ title, notice }: { title: string; notice?: keyof typeof RISK_TEXT }) {
   return (
-    <main className="mx-auto flex max-w-[1180px] flex-col gap-8 px-6 pb-12">
-      <PublicNav />
+    <main className="flex flex-col gap-7 px-6 py-9 lg:px-10">
       <h1 className="text-4xl font-bold">{title}</h1>
       <p className="text-lg text-bruma">Esta zona todavía está en construcción.</p>
-      <RiskNotice />
+      <RiskNotice variant={notice} />
     </main>
   );
 }

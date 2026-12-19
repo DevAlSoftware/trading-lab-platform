@@ -28,7 +28,7 @@ export function Landing() {
               practicá la disciplina que casi nadie enseña.
             </p>
             <div className="flex flex-wrap gap-3.5">
-              <Link href="/rol" className={buttonClasses("primary", CTA)}>
+              <Link href="/entrar" className={buttonClasses("primary", CTA)}>
                 Empezar gratis
               </Link>
               <Link href="/laboratorio" className={buttonClasses("secondary", CTA)}>
@@ -84,7 +84,7 @@ export function Landing() {
 
         <section className="flex flex-col items-start gap-4">
           <h2 className={SECTION_TITLE}>Entrá al Puerto</h2>
-          <Link href="/rol" className={buttonClasses("primary", CTA)}>
+          <Link href="/entrar" className={buttonClasses("primary", CTA)}>
             Empezar gratis
           </Link>
         </section>

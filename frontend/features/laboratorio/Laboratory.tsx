@@ -6,6 +6,8 @@ import { RiskNotice } from "@/components/ui/RiskNotice";
 import { BRAND } from "@/lib/brand";
 import { Results } from "./Results";
 import { StrategyForm } from "./StrategyForm";
+import { RunCounter } from "@/features/cuenta/RunCounter";
+import { registerRun } from "@/lib/api/usage";
 import {
   getIndicators,
   getInstruments,
@@ -42,6 +44,7 @@ export function Laboratory() {
     setReport(null);
     try {
       setReport(await runBacktest(toRequest(form)));
+      registerRun();
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -63,6 +66,7 @@ export function Laboratory() {
         onChange={setForm}
         onSubmit={submit}
       />
+      <RunCounter />
 
       {error && (
         <div className="error" role="alert">

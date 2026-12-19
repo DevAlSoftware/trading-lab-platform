@@ -4,7 +4,7 @@ import { PUBLIC_NAV } from "@/lib/brand";
 import { Logo } from "./Logo";
 
 export function PublicNav({
-  action = { href: "/rol", label: "Entrar" },
+  action = { href: "/entrar", label: "Entrar" },
   current,
 }: {
   /** Ruta actual: no se repite en el menú. */
