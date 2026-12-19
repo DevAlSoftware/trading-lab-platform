@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/layout/ComingSoon";
+import { CourseView } from "@/features/cursos/CourseView";
+import { getCourse } from "@/lib/api/courses";
 
-export const metadata: Metadata = { title: "El Puerto · Cursos" };
+export const metadata: Metadata = { title: "Cursos" };
 
-export default function Page() {
-  return <ComingSoon title="El Puerto · Cursos" notice="courses" />;
+export default async function Page() {
+  return <CourseView course={await getCourse()} />;
 }

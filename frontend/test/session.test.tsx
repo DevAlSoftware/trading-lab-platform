@@ -4,6 +4,7 @@ import { RolePicker } from "@/features/cuenta/RolePicker";
 import { Panel } from "@/features/panel/Panel";
 import { getSession, signIn } from "@/lib/api/session";
 import { registerRun } from "@/lib/api/usage";
+import { COURSE } from "@/lib/mocks/courses";
 import { PANEL_SUMMARY } from "@/lib/mocks/panel";
 import { ROLES } from "@/lib/roles";
 
@@ -35,7 +36,7 @@ describe("redirección por rol", () => {
   });
 
   it("sin sesión, el panel manda a /entrar", () => {
-    render(<Panel {...PANEL_SUMMARY} />);
+    render(<Panel {...PANEL_SUMMARY} course={COURSE} />);
     expect(router.replace).toHaveBeenCalledWith("/entrar");
     expect(screen.queryByRole("heading")).toBeNull();
   });
@@ -48,13 +49,13 @@ describe("contador de pruebas del plan gratis", () => {
     signIn("Ana", "ana@ejemplo.test");
     registerRun();
     registerRun();
-    render(<Panel {...PANEL_SUMMARY} />);
+    render(<Panel {...PANEL_SUMMARY} course={COURSE} />);
     expect(screen.getByText("pruebas usadas hoy en el Laboratorio")).toBeTruthy();
     expect(document.body.textContent).toContain("2 de [LÍMITE]");
 
     cleanup();
     vi.setSystemTime(new Date(2026, 0, 2, 10));
-    render(<Panel {...PANEL_SUMMARY} />);
+    render(<Panel {...PANEL_SUMMARY} course={COURSE} />);
     expect(document.body.textContent).toContain("0 de [LÍMITE]");
   });
 });
