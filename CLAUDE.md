@@ -32,7 +32,7 @@ Limitaciones conocidas:
 
 ## Front (`frontend/`, en construcción)
 Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. La fuente de verdad visual es
-`BRIEF_FRONT.md` + `diseno-referencia/`; se avanza por los pasos del §8 del brief (hecho: pasos 1 a 3).
+`BRIEF_FRONT.md` + `diseno-referencia/`; se avanza por los pasos del §8 del brief (hecho: pasos 1 a 4).
 - `app/` rutas, `components/ui` y `components/layout` base, `features/<espacio>`, `lib/`.
 - Sesión y contador SIMULADOS en `lib/api` (localStorage); las rutas del panel van en `app/(panel)/`.
 - Nombres y textos de marca en `lib/brand.ts`; tokens de diseño en `app/globals.css`.

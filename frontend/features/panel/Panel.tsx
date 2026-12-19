@@ -6,7 +6,9 @@ import { Card, Eyebrow } from "@/components/ui/Card";
 import { RiskNotice } from "@/components/ui/RiskNotice";
 import { Tag } from "@/components/ui/Tag";
 import { useRequireSession } from "@/features/cuenta/useRequireSession";
+import type { Course } from "@/lib/api/courses";
 import type { PanelSummary } from "@/lib/api/panel";
+import { useCompletedLessons } from "@/lib/api/progress";
 import { signOut } from "@/lib/api/session";
 import { useRunsToday } from "@/lib/api/usage";
 import { PLACEHOLDERS } from "@/lib/brand";
@@ -19,11 +21,14 @@ function greeting(hour: number) {
   return "Buenas noches";
 }
 
-export function Panel({ lesson, lastTest, limits, quote }: PanelSummary) {
+export function Panel({ course, lastTest, limits, quote }: PanelSummary & { course: Course }) {
+  const completed = useCompletedLessons();
   const session = useRequireSession();
   const runs = useRunsToday();
   // Sin sesión no se pinta nada: así la hora solo se lee en el navegador.
   if (!session) return null;
+
+  const pending = course.lessons.findIndex((l) => !completed.includes(l.id));
 
   return (
     <main className="flex min-h-full flex-col gap-7 px-6 py-9 lg:px-10">
@@ -50,15 +55,19 @@ export function Panel({ lesson, lastTest, limits, quote }: PanelSummary) {
       <div className="flex flex-wrap gap-5">
         <Card className="flex-[2_1_380px]">
           <Eyebrow>El Puerto · Continuar</Eyebrow>
-          <h2 className="text-[26px] font-bold">{lesson.title}</h2>
+          <h2 className="text-[26px] font-bold">
+            {pending === -1
+              ? "Terminaste las lecciones disponibles"
+              : `Lección ${pending + 1}: ${course.lessons[pending].title}`}
+          </h2>
           <progress
             className="h-2.5 w-full appearance-none overflow-hidden rounded-full bg-noche [&::-moz-progress-bar]:bg-bahia [&::-webkit-progress-bar]:bg-noche [&::-webkit-progress-value]:bg-bahia"
-            value={lesson.done}
-            max={lesson.total}
+            value={completed.length}
+            max={course.totalLessons}
             aria-label="Avance del curso"
           />
           <span className="text-sm text-bruma">
-            {lesson.done} de {lesson.total} lecciones
+            {completed.length} de {course.totalLessons} lecciones
           </span>
           <Link href="/cursos" className={buttonClasses("primary", "self-start")}>
             Seguir aprendiendo
