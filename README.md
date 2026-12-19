@@ -40,4 +40,7 @@ docs/              ARCHITECTURE.md, PRODUCT_SPEC.md, ROADMAP.md
 examples/          estrategias de ejemplo en JSON
 ```
 
+El front (Next.js) está en `frontend/`: `docker compose up --build` lo deja en
+http://localhost:3000. Ver `frontend/README.md`.
+
 Más detalle en `docs/ARCHITECTURE.md`. Qué sigue, en `docs/ROADMAP.md`.
