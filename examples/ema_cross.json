@@ -1,0 +1,32 @@
+{
+  "symbol": "XAUUSD",
+  "timeframe": "H1",
+  "data_source": "auto",
+  "initial_balance": 10000,
+  "oos_fraction": 0.3,
+  "strategy": {
+    "name": "Cruce de medias 20/50",
+    "direction": "long",
+    "entry_long": {
+      "all": [
+        {
+          "left": {"kind": "indicator", "name": "ema", "period": 20},
+          "op": "crosses_above",
+          "right": {"kind": "indicator", "name": "ema", "period": 50}
+        }
+      ]
+    },
+    "exit_long": {
+      "all": [
+        {
+          "left": {"kind": "indicator", "name": "ema", "period": 20},
+          "op": "crosses_below",
+          "right": {"kind": "indicator", "name": "ema", "period": 50}
+        }
+      ]
+    },
+    "stop_loss": {"type": "atr", "value": 2, "period": 14},
+    "take_profit": {"rr": 2},
+    "risk_per_trade_pct": 1
+  }
+}

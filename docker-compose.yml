@@ -1,0 +1,11 @@
+# Fase 1: solo la API. En las fases siguientes se agregan aquí
+# web (Next.js), db (Postgres) y redis + worker (cola de pruebas).
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      TL_DATA_DIR: /data
+    volumes:
+      - ./data:/data:ro
