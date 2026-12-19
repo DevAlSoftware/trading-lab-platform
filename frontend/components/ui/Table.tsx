@@ -7,6 +7,8 @@ export interface Column<Row> {
   align?: "right";
   /** Columna destacada (p. ej. el plan recomendado). */
   highlight?: boolean;
+  /** La celda es el encabezado de su fila. */
+  rowHeader?: boolean;
 }
 
 export function Table<Row>({
@@ -36,7 +38,11 @@ export function Table<Row>({
               <th
                 key={column.key}
                 scope="col"
-                className={cn(cellClasses(column), "font-medium text-bruma")}
+                className={cn(
+                  cellClasses(column),
+                  "font-medium",
+                  column.highlight ? "text-lampara" : "text-bruma",
+                )}
               >
                 {column.header}
               </th>
@@ -46,11 +52,21 @@ export function Table<Row>({
         <tbody>
           {rows.map((row) => (
             <tr key={rowKey(row)} className="border-b border-linea last:border-0">
-              {columns.map((column) => (
-                <td key={column.key} className={cellClasses(column)}>
-                  {column.cell(row)}
-                </td>
-              ))}
+              {columns.map((column) =>
+                column.rowHeader ? (
+                  <th
+                    key={column.key}
+                    scope="row"
+                    className={cn(cellClasses(column), "font-medium")}
+                  >
+                    {column.cell(row)}
+                  </th>
+                ) : (
+                  <td key={column.key} className={cellClasses(column)}>
+                    {column.cell(row)}
+                  </td>
+                ),
+              )}
             </tr>
           ))}
         </tbody>
