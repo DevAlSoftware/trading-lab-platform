@@ -18,11 +18,26 @@ export const PLACEHOLDERS = {
 } as const;
 
 export const PANEL_NAV = [
-  { href: "/panel", label: "Mi panel" },
-  { href: "/cursos", label: "El Puerto · Cursos" },
-  { href: "/laboratorio", label: "El Astillero · Laboratorio" },
-  { href: "/avanzado", label: "La Vigía · Avanzado" },
-  { href: "/panel", label: "La Torre · Disciplina" },
+  {
+    group: "Principal",
+    items: [
+      { href: "/panel", label: "Mi panel", hint: "Resumen y progreso" },
+    ],
+  },
+  {
+    group: "Ruta de aprendizaje",
+    items: [
+      { href: "/cursos", label: "El Puerto", hint: "Cursos y lecciones" },
+      { href: "/laboratorio", label: "El Astillero", hint: "Laboratorio de pruebas" },
+      { href: "/disciplina", label: "La Torre", hint: "Diario y psicotrading" },
+    ],
+  },
+  {
+    group: "Herramientas",
+    items: [
+      { href: "/avanzado", label: "La Vigía", hint: "Alertas con tus reglas" },
+    ],
+  },
 ] as const;
 
 export const PUBLIC_NAV = [
