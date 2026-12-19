@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Faro: nivel avanzado</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1B2B}
+a{color:#A9B8C6}a:hover{color:#F4F1EA}
+</style>
+</helmet>
+<div style="width:100%;box-sizing:border-box;min-height:1100px;background:#0B1B2B;color:#F4F1EA;font-family:'Inter',sans-serif;display:flex;flex-wrap:wrap">
+
+<div style="flex:0 0 250px;box-sizing:border-box;padding:28px 20px;border-right:1px solid #23405A;display:flex;flex-direction:column;gap:6px;flex-grow:1;max-width:100%">
+<a href="Landing.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#F4F1EA;margin-bottom:20px">
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 28 L14 10 H18 L20 28 Z" fill="#F4F1EA"/><rect x="13.2" y="16" width="5.6" height="3" fill="#0B1B2B"/><rect x="12.4" y="6" width="7.2" height="4" rx="1" fill="#F5B544"/><path d="M4 8 L11 8 M21 8 L28 8 M6 4 L11 6.5 M26 4 L21 6.5" stroke="#F5B544" stroke-width="1.4" stroke-linecap="round"/></svg>
+<span style="font:700 21px 'Space Grotesk',sans-serif">Faro</span>
+</a>
+<a href="Panel.dc.html" style="text-decoration:none;padding:12px 14px;border-radius:10px">Mi panel</a>
+<a href="Cursos.dc.html" style="text-decoration:none;padding:12px 14px;border-radius:10px">El Puerto · Cursos</a>
+<a href="Laboratorio.dc.html" style="text-decoration:none;padding:12px 14px;border-radius:10px">El Astillero · Laboratorio</a>
+<a href="Avanzado.dc.html" style="text-decoration:none;background:#12283D;color:#F4F1EA;font-weight:600;padding:12px 14px;border-radius:10px">La Vigía · Avanzado</a>
+<a href="Panel.dc.html" style="text-decoration:none;padding:12px 14px;border-radius:10px">La Torre · Disciplina</a>
+<a href="Planes.dc.html" style="text-decoration:none;padding:12px 14px;border-radius:10px;margin-top:20px;border:1px solid #23405A">Mi plan: Gratis</a>
+</div>
+
+<div style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:36px 40px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font:500 13px 'Inter',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#3CC1B8">La Vigía</span>
+<h1 style="margin:0;font:700 40px/1.1 'Space Grotesk',sans-serif">Tus reglas de guardia</h1>
+<span style="font-size:17px;line-height:1.5;color:#A9B8C6;max-width:720px">Guardás una estrategia, y Faro te avisa cuando se cumplen las reglas que vos escribiste. Nunca opera por vos: cada decisión es tuya.</span>
+</div>
+
+<div style="border:1px solid #F5B544;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.5"><strong style="color:#F5B544">Pantalla de diseño.</strong> Los avisos en vivo necesitan un proveedor de datos de mercado y revisión legal antes de abrirse al público. Por ahora esta zona funciona en <strong>modo práctica</strong>: repasa datos históricos como si fueran en vivo.</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
+<span style="font:700 20px 'Space Grotesk',sans-serif">Mis vigilias</span>
+<div style="background:#12283D;border:1px solid #3CC1B8;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="font:700 19px 'Space Grotesk',sans-serif">Cruce de medias 20/50</span><span style="font-size:13px;color:#3CC1B8;border:1px solid #3CC1B8;border-radius:999px;padding:3px 10px">Vigilando · modo práctica</span></div>
+<span style="font-size:14px;color:#A9B8C6">XAUUSD · H1 · Entrada: EMA 20 cruza arriba de EMA 50</span>
+<span style="font-size:14px;color:#A9B8C6">Último aviso: hoy, 10:00</span>
+</div>
+<div style="background:#12283D;border:1px solid #23405A;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="font:700 19px 'Space Grotesk',sans-serif">Rebote en RSI bajo</span><span style="font-size:13px;color:#A9B8C6;border:1px solid #23405A;border-radius:999px;padding:3px 10px">En pausa</span></div>
+<span style="font-size:14px;color:#A9B8C6">NAS100 · H4 · Entrada: RSI(14) cruza arriba de 30</span>
+<span style="font-size:14px;color:#A9B8C6">Último aviso: hace 3 días</span>
+</div>
+<a href="Laboratorio.dc.html" style="align-self:flex-start;display:inline-block;text-decoration:none;background:#F5B544;color:#0B1B2B;font-weight:600;padding:13px 22px;border-radius:10px">Nueva vigilia desde el Laboratorio</a>
+<span style="font-size:13px;color:#A9B8C6">Solo se pueden vigilar estrategias que ya probaste antes.</span>
+</div>
+
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:16px">
+<span style="font:700 20px 'Space Grotesk',sans-serif">Avisos</span>
+<div style="background:#12283D;border:1px solid #F5B544;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:13px;color:#F5B544">Hoy · 10:00 · Práctica</span>
+<span style="font:700 19px/1.3 'Space Grotesk',sans-serif">Se cumplió tu regla de entrada: Cruce de medias 20/50 en XAUUSD H1.</span>
+<span style="font-size:15px;line-height:1.5;color:#A9B8C6">Tu stop sería 2 × ATR y tu riesgo, 1 % de la cuenta. Revisá el contexto y decidí vos.</span>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a href="Panel.dc.html" style="display:inline-block;text-decoration:none;background:#F5B544;color:#0B1B2B;font-weight:600;padding:12px 18px;border-radius:10px">Anotar en mi diario</a>
+<a href="Avanzado.dc.html" style="display:inline-block;text-decoration:none;border:1px solid #23405A;color:#F4F1EA;padding:11px 18px;border-radius:10px">Ignorar</a>
+</div>
+</div>
+<div style="background:#12283D;border:1px solid #23405A;border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font:700 17px 'Space Grotesk',sans-serif;color:#3CC1B8">La Torre te cuida</span>
+<span style="font-size:15px;line-height:1.5;color:#A9B8C6">Hoy llevás 2 de 3 operaciones permitidas por tus límites. Al llegar a 3, los avisos se pausan hasta mañana.</span>
+</div>
+</div>
+
+</div>
+
+<div style="margin-top:auto;border:1px solid #F0735A;border-radius:12px;padding:16px 20px;font-size:14px;line-height:1.5">
+<strong style="color:#F0735A">Aviso de riesgo.</strong> Los avisos reflejan solo las reglas que escribiste vos. No son recomendaciones ni asesoría de inversión.
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
