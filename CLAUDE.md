@@ -28,7 +28,15 @@ Backend en Python 3.12 + FastAPI, en `backend/`:
 Limitaciones conocidas:
 - Sin datos reales todavía: la API usa datos SINTÉTICOS (sus resultados no significan nada).
 - Costos de los instrumentos de ejemplo: calibrar con el bróker real.
-- Sin front, usuarios, base de datos, pagos ni IA integrada.
+- Front en construcción (ver abajo). Sin usuarios, base de datos, pagos ni IA integrada.
+
+## Front (`frontend/`, en construcción)
+Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. La fuente de verdad visual es
+`BRIEF_FRONT.md` + `diseno-referencia/`; se avanza por los pasos del §8 del brief (hecho: paso 1).
+- `app/` rutas, `components/ui` y `components/layout` base, `features/<espacio>`, `lib/`.
+- Nombres y textos de marca en `lib/brand.ts`; tokens de diseño en `app/globals.css`.
+- El formulario en `/laboratorio` es provisional (se rediseña en el paso 5).
+- Antes de dar algo por terminado: `npm run lint`, `typecheck`, `test` y `build`.
 
 ## Arquitectura (ver `docs/ARCHITECTURE.md`)
 Monolito modular en capas. Dependencias hacia adentro: `api -> application -> domain`.
