@@ -6,11 +6,10 @@ import { useState } from "react";
 import { Logo } from "@/components/layout/Logo";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { FIELD } from "@/components/ui/field";
 import { RiskNotice } from "@/components/ui/RiskNotice";
 import { signIn, signOut, useSession } from "@/lib/api/session";
 import { PLACEHOLDERS } from "@/lib/brand";
-
-const INPUT = "min-h-11 rounded-control border border-linea bg-noche px-3.5";
 
 export function SignIn() {
   const router = useRouter();
@@ -51,7 +50,7 @@ export function SignIn() {
           <label className="flex flex-col gap-1.5">
             Nombre
             <input
-              className={INPUT}
+              className={FIELD}
               required
               pattern=".*\S.*"
               maxLength={60}
@@ -63,7 +62,7 @@ export function SignIn() {
           <label className="flex flex-col gap-1.5">
             Correo
             <input
-              className={INPUT}
+              className={FIELD}
               type="email"
               required
               autoComplete="email"

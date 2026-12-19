@@ -100,15 +100,25 @@ export interface Instrument {
   note: string;
 }
 
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    /** Sin respuesta o error del servidor: se pueden mostrar datos de ejemplo. */
+    readonly unavailable: boolean,
+  ) {
+    super(message);
+  }
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, init);
   } catch {
-    throw new Error(`No se pudo conectar con la API en ${API_URL}. ¿Está corriendo?`);
+    throw new ApiError(`No se pudo conectar con la API en ${API_URL}.`, true);
   }
   if (!response.ok) {
-    throw new Error(await errorMessage(response));
+    throw new ApiError(await errorMessage(response), response.status >= 500);
   }
   return (await response.json()) as T;
 }

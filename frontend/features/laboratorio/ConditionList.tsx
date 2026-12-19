@@ -1,24 +1,13 @@
 import type { Operator, PriceField } from "@/lib/api";
+import { Button } from "@/components/ui/Button";
+import { FIELD } from "@/components/ui/field";
 import { condition, type GroupDraft, type OperandDraft } from "./strategy";
+import { OPERATORS, PRICES } from "./summary";
 
-const OPERATORS: Record<Operator, string> = {
-  gt: "es mayor que",
-  gte: "es mayor o igual que",
-  lt: "es menor que",
-  lte: "es menor o igual que",
-  crosses_above: "cruza hacia arriba a",
-  crosses_below: "cruza hacia abajo a",
-};
+const SMALL = "min-h-9 px-3 py-1.5 text-sm";
 
-const PRICES: Record<PriceField, string> = {
-  open: "apertura",
-  high: "máximo",
-  low: "mínimo",
-  close: "cierre",
-};
-
-function PriceOptions() {
-  return Object.entries(PRICES).map(([value, label]) => (
+function Options({ values }: { values: Record<string, string> }) {
+  return Object.entries(values).map(([value, label]) => (
     <option key={value} value={value}>
       {label}
     </option>
@@ -38,8 +27,9 @@ function OperandFields({
 }) {
   const set = (patch: Partial<OperandDraft>) => onChange({ ...draft, ...patch });
   return (
-    <span className="operand">
+    <div className="flex flex-wrap gap-2">
       <select
+        className={FIELD}
         aria-label={`${label}: tipo`}
         value={draft.kind}
         onChange={(e) => set({ kind: e.target.value as OperandDraft["kind"] })}
@@ -51,6 +41,7 @@ function OperandFields({
       {draft.kind === "indicator" && (
         <>
           <select
+            className={FIELD}
             aria-label={`${label}: indicador`}
             value={draft.name}
             onChange={(e) => set({ name: e.target.value })}
@@ -62,6 +53,7 @@ function OperandFields({
             ))}
           </select>
           <input
+            className={`${FIELD} w-20`}
             aria-label={`${label}: periodo`}
             type="number"
             min={1}
@@ -72,25 +64,28 @@ function OperandFields({
             onChange={(e) => set({ period: e.target.value })}
           />
           <select
+            className={FIELD}
             aria-label={`${label}: calculado sobre`}
             value={draft.source}
             onChange={(e) => set({ source: e.target.value as PriceField })}
           >
-            <PriceOptions />
+            <Options values={PRICES} />
           </select>
         </>
       )}
       {draft.kind === "price" && (
         <select
+          className={FIELD}
           aria-label={`${label}: precio`}
           value={draft.field}
           onChange={(e) => set({ field: e.target.value as PriceField })}
         >
-          <PriceOptions />
+          <Options values={PRICES} />
         </select>
       )}
       {draft.kind === "const" && (
         <input
+          className={`${FIELD} w-28`}
           aria-label={`${label}: valor`}
           type="number"
           step="any"
@@ -99,7 +94,7 @@ function OperandFields({
           onChange={(e) => set({ value: e.target.value })}
         />
       )}
-    </span>
+    </div>
   );
 }
 
@@ -124,12 +119,12 @@ export function ConditionList({
     });
 
   return (
-    <fieldset>
-      <legend>{title}</legend>
+    <div className="flex flex-col items-start gap-3">
       {conditions.length > 1 && (
-        <label>
-          Deben cumplirse{" "}
+        <label className="flex items-center gap-2">
+          Deben cumplirse
           <select
+            className={FIELD}
             value={mode}
             onChange={(e) => onChange({ ...group, mode: e.target.value as GroupDraft["mode"] })}
           >
@@ -138,51 +133,52 @@ export function ConditionList({
           </select>
         </label>
       )}
-      {conditions.length === 0 && <p className="hint">Sin condiciones.</p>}
-      {conditions.map((c, i) => (
-        <div className="condition" key={c.id}>
-          <OperandFields
-            label={`${title}, condición ${i + 1}, izquierda`}
-            draft={c.left}
-            indicators={indicators}
-            onChange={(left) => update(i, { left })}
-          />
-          <select
-            aria-label={`${title}, condición ${i + 1}: comparación`}
-            value={c.op}
-            onChange={(e) => update(i, { op: e.target.value as Operator })}
-          >
-            {Object.entries(OPERATORS).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-          <OperandFields
-            label={`${title}, condición ${i + 1}, derecha`}
-            draft={c.right}
-            indicators={indicators}
-            onChange={(right) => update(i, { right })}
-          />
-          <button
-            type="button"
-            disabled={required && conditions.length === 1}
-            onClick={() => onChange({ ...group, conditions: conditions.filter((_, j) => j !== i) })}
-          >
-            Quitar
-            <span className="sr-only">
-              {" "}
-              condición {i + 1} de {title}
-            </span>
-          </button>
-        </div>
-      ))}
-      <button
-        type="button"
+      {conditions.map((c, i) => {
+        const name = `${title}, condición ${i + 1}`;
+        return (
+          <div key={c.id} className="flex flex-col items-start gap-2 border-b border-linea pb-3">
+            <OperandFields
+              label={`${name}, izquierda`}
+              draft={c.left}
+              indicators={indicators}
+              onChange={(left) => update(i, { left })}
+            />
+            <select
+              className={FIELD}
+              aria-label={`${name}: comparación`}
+              value={c.op}
+              onChange={(e) => update(i, { op: e.target.value as Operator })}
+            >
+              <Options values={OPERATORS} />
+            </select>
+            <OperandFields
+              label={`${name}, derecha`}
+              draft={c.right}
+              indicators={indicators}
+              onChange={(right) => update(i, { right })}
+            />
+            <Button
+              variant="secondary"
+              className={SMALL}
+              disabled={required && conditions.length === 1}
+              aria-label={`Quitar ${name}`}
+              onClick={() =>
+                onChange({ ...group, conditions: conditions.filter((_, j) => j !== i) })
+              }
+            >
+              Quitar
+            </Button>
+          </div>
+        );
+      })}
+      <Button
+        variant="secondary"
+        className={SMALL}
+        aria-label={`Agregar condición a ${title}`}
         onClick={() => onChange({ ...group, conditions: [...conditions, condition("gt")] })}
       >
-        Agregar condición<span className="sr-only"> a {title}</span>
-      </button>
-    </fieldset>
+        Agregar condición
+      </Button>
+    </div>
   );
 }
