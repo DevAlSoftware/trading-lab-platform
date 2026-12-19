@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/layout/ComingSoon";
+import { RolePicker } from "@/features/cuenta/RolePicker";
 
 export const metadata: Metadata = { title: "Elegir camino" };
 
 export default function Page() {
-  return <ComingSoon title="Elegir camino" />;
+  return <RolePicker />;
 }

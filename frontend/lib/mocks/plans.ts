@@ -12,7 +12,7 @@ export const PLAN_CATALOG: PlanCatalog = {
       price: "Gratis",
       monthly: false,
       includes: `Primeras lecciones del Puerto · ${limit} pruebas al día en el Astillero · Datos de ejemplo`,
-      cta: { label: "Empezar gratis", href: "/rol" },
+      cta: { label: "Empezar gratis", href: "/entrar" },
     },
     {
       id: "navegante",
