@@ -23,8 +23,7 @@ export function PanelSidebar({ planName = "Gratis" }: { planName?: string }) {
                 {section.group}
               </span>
               {section.items.map((item) => {
-                const isActive =
-                  pathname === item.href || pathname.startsWith(`${item.href}/`);
+                const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
                 return (
                   <Link
                     key={item.href}

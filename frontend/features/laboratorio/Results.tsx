@@ -61,7 +61,11 @@ export function Results({ report }: { report: BacktestReport }) {
       ))}
 
       {/* Barra de pestañas */}
-      <div role="tablist" aria-label="Vistas de resultados" className="flex flex-wrap gap-2 border-b border-linea pb-3">
+      <div
+        role="tablist"
+        aria-label="Vistas de resultados"
+        className="flex flex-wrap gap-2 border-b border-linea pb-3"
+      >
         {tabs.map((item) => {
           const active = tab === item.id;
           return (
@@ -98,8 +102,8 @@ export function Results({ report }: { report: BacktestReport }) {
             <EquityChart points={report.equity_curve} splitTime={splitTime} />
             {report.data_source !== "example" && (
               <p className="text-[13px] text-bruma">
-                Comprar y mantener en el mismo periodo: {formatNumber(report.buy_and_hold_return_pct)}{" "}
-                %.
+                Comprar y mantener en el mismo periodo:{" "}
+                {formatNumber(report.buy_and_hold_return_pct)} %.
               </p>
             )}
           </Card>
@@ -114,9 +118,7 @@ export function Results({ report }: { report: BacktestReport }) {
         </div>
       )}
 
-      {tab === "metricas" && (
-        <AllMetrics sample={in_sample} validation={out_of_sample} />
-      )}
+      {tab === "metricas" && <AllMetrics sample={in_sample} validation={out_of_sample} />}
 
       {tab === "operaciones" && (
         <Card className="p-[22px]">

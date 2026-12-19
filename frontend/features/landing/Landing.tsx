@@ -88,7 +88,6 @@ export function Landing() {
             Empezar gratis
           </Link>
         </section>
-
       </main>
       <SiteFooter />
     </div>

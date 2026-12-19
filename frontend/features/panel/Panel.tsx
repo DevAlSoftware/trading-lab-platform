@@ -13,7 +13,8 @@ import { signOut } from "@/lib/api/session";
 import { useRunsToday } from "@/lib/api/usage";
 import { PLACEHOLDERS } from "@/lib/brand";
 
-const LINK = "mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-lampara hover:underline";
+const LINK =
+  "mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-lampara hover:underline";
 
 function greeting(hour: number) {
   if (hour >= 5 && hour < 12) return "Buenos días";

@@ -16,7 +16,11 @@ export function PublicNav({
       <Logo />
       <nav aria-label="Principal" className="flex flex-wrap items-center gap-6">
         {PUBLIC_NAV.filter((item) => item.href !== current).map((item) => (
-          <Link key={item.href} href={item.href} className="text-sm font-medium text-bruma hover:text-espuma">
+          <Link
+            key={item.href}
+            href={item.href}
+            className="text-sm font-medium text-bruma hover:text-espuma"
+          >
             {item.label}
           </Link>
         ))}

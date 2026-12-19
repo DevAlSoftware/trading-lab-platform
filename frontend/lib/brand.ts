@@ -20,9 +20,7 @@ export const PLACEHOLDERS = {
 export const PANEL_NAV = [
   {
     group: "Principal",
-    items: [
-      { href: "/panel", label: "Mi panel", hint: "Resumen y progreso" },
-    ],
+    items: [{ href: "/panel", label: "Mi panel", hint: "Resumen y progreso" }],
   },
   {
     group: "Ruta de aprendizaje",
@@ -34,9 +32,7 @@ export const PANEL_NAV = [
   },
   {
     group: "Herramientas",
-    items: [
-      { href: "/avanzado", label: "La Vigía", hint: "Alertas con tus reglas" },
-    ],
+    items: [{ href: "/avanzado", label: "La Vigía", hint: "Alertas con tus reglas" }],
   },
 ] as const;
 

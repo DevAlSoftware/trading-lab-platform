@@ -63,7 +63,8 @@ export function CourseView({ course, lessonId }: { course: Course; lessonId?: st
               <Eyebrow>Resumen de la lección</Eyebrow>
               <h2 className="text-xl font-bold">Lo que vas a llevarte</h2>
               <p className="leading-relaxed text-bruma">
-                {lesson.takeaway ?? "El texto de esta lección está pendiente de escribir y revisar."}
+                {lesson.takeaway ??
+                  "El texto de esta lección está pendiente de escribir y revisar."}
               </p>
             </div>
 
@@ -125,7 +126,10 @@ export function CourseView({ course, lessonId }: { course: Course; lessonId?: st
           <p className="text-sm text-bruma">
             Plan de trading, registro de operaciones y seguimiento de progreso para descargar.
           </p>
-          <Link href="/planes" className="mt-auto pt-2 text-sm font-semibold text-lampara hover:underline">
+          <Link
+            href="/planes"
+            className="mt-auto pt-2 text-sm font-semibold text-lampara hover:underline"
+          >
             Ver qué plan las incluye →
           </Link>
         </Card>

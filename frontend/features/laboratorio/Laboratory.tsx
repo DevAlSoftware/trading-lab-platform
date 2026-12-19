@@ -91,7 +91,10 @@ export function Laboratory() {
           </p>
 
           {error && (
-            <p role="alert" className="rounded-notice border border-coral bg-marea px-5 py-4 text-sm">
+            <p
+              role="alert"
+              className="rounded-notice border border-coral bg-marea px-5 py-4 text-sm"
+            >
               {error}
             </p>
           )}
@@ -112,26 +115,34 @@ export function Laboratory() {
                   <Eyebrow>Listo para simular</Eyebrow>
                   <h2 className="text-xl font-bold">¿Cómo leerás tus resultados?</h2>
                   <p className="text-sm text-bruma">
-                    Configura el instrumento, las reglas de entrada/salida y el riesgo a la izquierda,
-                    luego presiona <strong>Probar estrategia</strong>.
+                    Configura el instrumento, las reglas de entrada/salida y el riesgo a la
+                    izquierda, luego presiona <strong>Probar estrategia</strong>.
                   </p>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div className="rounded-control border border-linea bg-noche/50 p-4">
-                    <span className="text-xs font-semibold text-lampara uppercase">1. Prueba y validación</span>
+                    <span className="text-xs font-semibold text-lampara uppercase">
+                      1. Prueba y validación
+                    </span>
                     <p className="mt-1 text-xs leading-relaxed text-bruma">
-                      Dividimos los datos en dos tramos para detectar si la estrategia solo memorizó el pasado.
+                      Dividimos los datos en dos tramos para detectar si la estrategia solo memorizó
+                      el pasado.
                     </p>
                   </div>
                   <div className="rounded-control border border-linea bg-noche/50 p-4">
-                    <span className="text-xs font-semibold text-lampara uppercase">2. Costos reales</span>
+                    <span className="text-xs font-semibold text-lampara uppercase">
+                      2. Costos reales
+                    </span>
                     <p className="mt-1 text-xs leading-relaxed text-bruma">
-                      Cada entrada descuenta spread, comisión y deslizamiento al abrir la siguiente vela.
+                      Cada entrada descuenta spread, comisión y deslizamiento al abrir la siguiente
+                      vela.
                     </p>
                   </div>
                   <div className="rounded-control border border-linea bg-noche/50 p-4">
-                    <span className="text-xs font-semibold text-lampara uppercase">3. Riesgo controlado</span>
+                    <span className="text-xs font-semibold text-lampara uppercase">
+                      3. Riesgo controlado
+                    </span>
                     <p className="mt-1 text-xs leading-relaxed text-bruma">
                       Analiza tu caída máxima (drawdown), peor racha y el historial de operaciones.
                     </p>
