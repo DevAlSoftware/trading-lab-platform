@@ -8,7 +8,7 @@ import type {
   Operator,
   PriceField,
   Timeframe,
-} from "./api";
+} from "@/lib/api";
 
 export interface OperandDraft {
   kind: Operand["kind"];

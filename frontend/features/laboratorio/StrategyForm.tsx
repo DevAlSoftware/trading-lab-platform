@@ -1,5 +1,5 @@
 import { TIMEFRAMES, type Direction, type Instrument, type Timeframe } from "@/lib/api";
-import type { FormState, GroupKey } from "@/lib/strategy";
+import type { FormState, GroupKey } from "./strategy";
 import { ConditionList } from "./ConditionList";
 
 const GROUPS: { key: GroupKey; side: "long" | "short"; title: string; required: boolean }[] = [

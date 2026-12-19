@@ -1,5 +1,5 @@
 import type { Operator, PriceField } from "@/lib/api";
-import { condition, type GroupDraft, type OperandDraft } from "@/lib/strategy";
+import { condition, type GroupDraft, type OperandDraft } from "./strategy";
 
 const OPERATORS: Record<Operator, string> = {
   gt: "es mayor que",
@@ -167,9 +167,7 @@ export function ConditionList({
           <button
             type="button"
             disabled={required && conditions.length === 1}
-            onClick={() =>
-              onChange({ ...group, conditions: conditions.filter((_, j) => j !== i) })
-            }
+            onClick={() => onChange({ ...group, conditions: conditions.filter((_, j) => j !== i) })}
           >
             Quitar
             <span className="sr-only">

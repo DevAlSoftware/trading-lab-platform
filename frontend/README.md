@@ -1,14 +1,31 @@
-# Front de Trading Lab
+# Front de Faro Trading Lab
 
-Necesita la API corriendo en http://localhost:8000 (ver el README de la raíz).
+Next.js (App Router), TypeScript estricto y Tailwind. El brief está en `../BRIEF_FRONT.md` y los
+diseños en `../diseno-referencia/`.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
+npm run dev          # http://localhost:3000 (la API va aparte, en el 8000)
+npm run lint
 npm run typecheck
+npm test
+npm run format:check
 npm run build
 ```
 
-La API solo acepta por CORS el origen `http://localhost:3000`.
-Cada bloque de condiciones es una lista plana ("todas" o "alguna"); los grupos anidados que
-soporta la API todavía no se pueden armar desde acá.
+Con Docker, desde la raíz: `docker compose up --build`. `NEXT_PUBLIC_API_URL` queda fija al
+construir la imagen. La API solo acepta por CORS el origen `http://localhost:3000`.
+
+## Estructura
+
+```
+app/                rutas
+components/ui/      botón, tarjeta, tag, tabla, aviso de riesgo
+components/layout/  logo, nav pública, sidebar del panel
+features/<espacio>/ pantallas y lógica de cada espacio (hoy: laboratorio)
+lib/                marca y textos (brand.ts), cliente de la API, formatos
+test/               pruebas (Vitest + Testing Library)
+```
+
+Los colores, radios y fuentes son tokens en `app/globals.css`. `/identidad` muestra los
+componentes base y solo existe en desarrollo.

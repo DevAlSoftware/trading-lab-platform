@@ -1,3 +1,4 @@
+import { RiskNotice } from "@/components/ui/RiskNotice";
 import type { BacktestReport, Metrics } from "@/lib/api";
 import { formatDate, formatMoney, formatNumber } from "@/lib/format";
 import { EquityChart } from "./EquityChart";
@@ -46,7 +47,7 @@ export function Results({ report }: { report: BacktestReport }) {
 
   return (
     <>
-      <p className="disclaimer">{report.disclaimer}</p>
+      <RiskNotice text={report.disclaimer} />
       {report.warnings.length > 0 && (
         <ul className="warnings">
           {report.warnings.map((w) => (
@@ -56,9 +57,8 @@ export function Results({ report }: { report: BacktestReport }) {
       )}
       <p className="hint">
         {report.symbol} {report.timeframe} · fuente: {report.data_source} ·{" "}
-        {formatNumber(report.bars)} velas del {formatDate(report.start)} al{" "}
-        {formatDate(report.end)} (UTC). Comprar y mantener:{" "}
-        {formatNumber(report.buy_and_hold_return_pct)} %.
+        {formatNumber(report.bars)} velas del {formatDate(report.start)} al {formatDate(report.end)}{" "}
+        (UTC). Comprar y mantener: {formatNumber(report.buy_and_hold_return_pct)} %.
       </p>
 
       <h3>Métricas</h3>
@@ -93,8 +93,7 @@ export function Results({ report }: { report: BacktestReport }) {
         <>
           {trades.length < totalTrades && (
             <p className="hint">
-              Se muestran las primeras {formatNumber(trades.length)} de{" "}
-              {formatNumber(totalTrades)}.
+              Se muestran las primeras {formatNumber(trades.length)} de {formatNumber(totalTrades)}.
             </p>
           )}
           <div className="scroll tall" tabIndex={0} role="region" aria-label="Operaciones">

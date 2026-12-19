@@ -4,13 +4,7 @@ import { formatDate, formatMoney } from "@/lib/format";
 const WIDTH = 800;
 const HEIGHT = 240;
 
-export function EquityChart({
-  points,
-  splitTime,
-}: {
-  points: EquityPoint[];
-  splitTime?: string;
-}) {
+export function EquityChart({ points, splitTime }: { points: EquityPoint[]; splitTime?: string }) {
   if (points.length < 2) return <p className="hint">No hay datos para dibujar la curva.</p>;
 
   const values = points.map((p) => p.equity);
