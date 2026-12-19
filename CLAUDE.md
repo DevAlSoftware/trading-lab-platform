@@ -37,7 +37,8 @@ Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. La fuente de verdad vis
 - Sesión y contador SIMULADOS en `lib/api` (localStorage); las rutas del panel van en `app/(panel)/`.
 - Nombres y textos de marca en `lib/brand.ts`; tokens de diseño en `app/globals.css`.
 - El Laboratorio usa la API real; si no responde muestra `lib/mocks/backtest.ts` como "datos de ejemplo".
-- Antes de dar algo por terminado: `npm run lint`, `typecheck`, `test` y `build`.
+- Antes de dar algo por terminado: `npm run format:check`, `lint`, `test`, `build` y `typecheck`
+  (el CI corre los mismos).
 
 ## Arquitectura (ver `docs/ARCHITECTURE.md`)
 Monolito modular en capas. Dependencias hacia adentro: `api -> application -> domain`.
