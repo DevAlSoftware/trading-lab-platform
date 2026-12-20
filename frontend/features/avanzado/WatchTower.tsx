@@ -33,8 +33,8 @@ export function WatchTower({
         <Eyebrow>La Vigía</Eyebrow>
         <h1 className="text-[40px] leading-tight font-bold">Tus reglas de guardia</h1>
         <p className="max-w-[720px] text-[17px] leading-normal text-bruma">
-          Guardás una estrategia, y Faro te avisa cuando se cumplen las reglas que vos escribiste.
-          Nunca opera por vos: cada decisión es tuya.
+          Guardas una estrategia, y Faro te avisa cuando se cumplen las reglas que tú escribiste.
+          Nunca opera por ti: cada decisión es tuya.
         </p>
       </div>
 
@@ -103,7 +103,7 @@ export function WatchTower({
           <Card className="gap-2 p-[22px]">
             <h3 className="text-[17px] font-bold text-bahia">La Torre te cuida</h3>
             <p className="text-[15px] leading-normal text-bruma">
-              Hoy llevás {limits.trades} de {limits.maxTrades} operaciones permitidas por tus
+              Hoy llevas {limits.trades} de {limits.maxTrades} operaciones permitidas por tus
               límites. Al llegar a {limits.maxTrades}, los avisos se pausan hasta mañana.
             </p>
           </Card>

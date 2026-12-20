@@ -1,4 +1,4 @@
-import { PublicNav } from "@/components/layout/PublicNav";
+import { PublicShell } from "@/components/layout/PublicShell";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Table } from "@/components/ui/Table";
 import type { PlanCatalog } from "@/lib/api/plans";
@@ -7,15 +7,14 @@ import { PlanCard } from "./PlanCard";
 
 export function Plans({ plans, features }: PlanCatalog) {
   return (
-    <div className="mx-auto flex max-w-[1180px] flex-col gap-14 px-6">
-      <PublicNav action={{ href: "/panel", label: "Mi panel" }} current="/planes" />
+    <PublicShell current="/planes" action={{ href: "/panel", label: "Mi panel" }}>
       <main className="flex flex-col gap-14">
         <div className="flex max-w-[760px] flex-col gap-3.5">
           <h1 className="text-[52px] leading-[1.08] font-bold tracking-tight">
-            Elegí cuánto querés navegar
+            Elige cuánto quieres navegar
           </h1>
           <p className="text-[19px] leading-relaxed text-bruma">
-            Empezás gratis. Cuando necesités más pruebas, más cursos o La Vigía, subís de plan.
+            Empiezas gratis. Cuando necesites más pruebas, más cursos o La Vigía, subes de plan.
             Precios y límites: por definir.
           </p>
         </div>
@@ -43,11 +42,11 @@ export function Plans({ plans, features }: PlanCatalog) {
             ]}
           />
           <p className="text-sm text-bruma">
-            Cobro en COP con {PLACEHOLDERS.gateway}. Podés cancelar cuando quieras.
+            Cobro en COP con {PLACEHOLDERS.gateway}. Puedes cancelar cuando quieras.
           </p>
         </section>
       </main>
       <SiteFooter />
-    </div>
+    </PublicShell>
   );
 }

@@ -2,11 +2,11 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RolePicker } from "@/features/cuenta/RolePicker";
 import { Panel } from "@/features/panel/Panel";
-import { getSession, signIn } from "@/lib/api/session";
+import { getSession, setRole, signIn } from "@/lib/api/session";
 import { registerRun } from "@/lib/api/usage";
-import { COURSE } from "@/lib/mocks/courses";
+import { COURSES } from "@/lib/mocks/courses";
 import { PANEL_SUMMARY } from "@/lib/mocks/panel";
-import { ROLES } from "@/lib/roles";
+import { ROLES, type RoleId } from "@/lib/roles";
 
 const router = { replace: vi.fn(), push: vi.fn() };
 vi.mock("next/navigation", () => ({ useRouter: () => router }));
@@ -20,10 +20,9 @@ afterEach(() => {
 
 describe("redirección por rol", () => {
   it.each([
-    ["principiante", "/cursos"],
-    ["intermedio", "/laboratorio"],
-    ["avanzado", "/avanzado"],
-    ["disciplina", "/panel"],
+    ["explorador", "/cursos"],
+    ["estratega", "/laboratorio"],
+    ["disciplinado", "/disciplina"],
   ])("%s lleva a %s y queda guardado", (id, href) => {
     signIn("Ana", "ana@ejemplo.test");
     render(<RolePicker />);
@@ -35,8 +34,20 @@ describe("redirección por rol", () => {
     expect(getSession()?.role).toBe(id);
   });
 
+  it.each<[RoleId, string]>([
+    ["explorador", "/cursos"],
+    ["estratega", "/laboratorio"],
+    ["disciplinado", "/disciplina"],
+  ])("el panel destaca el paso de %s", (id, href) => {
+    signIn("Ana", "ana@ejemplo.test");
+    setRole(id);
+    render(<Panel {...PANEL_SUMMARY} courses={COURSES} />);
+    const card = screen.getByText("Tu siguiente paso recomendado").closest("div")!.parentElement!;
+    expect(card.querySelector("a")?.getAttribute("href")).toBe(href);
+  });
+
   it("sin sesión, el panel manda a /entrar", () => {
-    render(<Panel {...PANEL_SUMMARY} course={COURSE} />);
+    render(<Panel {...PANEL_SUMMARY} courses={COURSES} />);
     expect(router.replace).toHaveBeenCalledWith("/entrar");
     expect(screen.queryByRole("heading")).toBeNull();
   });
@@ -49,13 +60,13 @@ describe("contador de pruebas del plan gratis", () => {
     signIn("Ana", "ana@ejemplo.test");
     registerRun();
     registerRun();
-    render(<Panel {...PANEL_SUMMARY} course={COURSE} />);
+    render(<Panel {...PANEL_SUMMARY} courses={COURSES} />);
     expect(screen.getByText("pruebas usadas hoy en el Laboratorio")).toBeTruthy();
     expect(document.body.textContent).toContain("2 de 5");
 
     cleanup();
     vi.setSystemTime(new Date(2026, 0, 2, 10));
-    render(<Panel {...PANEL_SUMMARY} course={COURSE} />);
+    render(<Panel {...PANEL_SUMMARY} courses={COURSES} />);
     expect(document.body.textContent).toContain("0 de 5");
   });
 });

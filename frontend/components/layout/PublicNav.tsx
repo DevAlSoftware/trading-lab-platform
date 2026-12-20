@@ -12,7 +12,7 @@ export function PublicNav({
   action?: { href: string; label: string };
 }) {
   return (
-    <header className="flex min-h-20 w-full items-center justify-between gap-8 py-4">
+    <header className="flex min-h-20 w-full items-center justify-between gap-3 py-4 xl:gap-8">
       {/* Izquierda: Logo */}
       <div className="flex shrink-0 items-center scale-110 origin-left">
         <Logo />
@@ -22,7 +22,7 @@ export function PublicNav({
       <div className="hidden items-center gap-10 lg:flex">
         <Link
           href="/laboratorio"
-          className="flex items-center gap-3 rounded-full border border-linea bg-marea/90 px-5 py-2.5 text-base font-medium text-bruma transition-colors hover:border-lampara/50 hover:text-espuma"
+          className="hidden items-center gap-3 whitespace-nowrap rounded-full 2xl:flex border border-linea bg-marea/90 px-5 py-2.5 text-base font-medium text-bruma transition-colors hover:border-lampara/50 hover:text-espuma"
         >
           <svg
             width="20"
@@ -39,19 +39,19 @@ export function PublicNav({
           <span>Probar XAUUSD · NAS100</span>
         </Link>
 
-        <nav aria-label="Principal" className="flex items-center gap-9">
+        <nav aria-label="Principal" className="flex items-center gap-5 xl:gap-9">
           {PUBLIC_NAV.filter((item) => item.href !== current).map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-xl font-semibold text-espuma/90 transition-colors hover:text-lampara"
+              className="whitespace-nowrap text-base font-semibold xl:text-xl text-espuma/90 transition-colors hover:text-lampara"
             >
               {item.label}
             </Link>
           ))}
           <Link
             href="/#como-funciona"
-            className="text-xl font-semibold text-espuma/90 transition-colors hover:text-lampara"
+            className="whitespace-nowrap text-base font-semibold xl:text-xl text-espuma/90 transition-colors hover:text-lampara"
           >
             Cómo funciona
           </Link>
@@ -59,10 +59,10 @@ export function PublicNav({
       </div>
 
       {/* Derecha: Idioma + Cuenta + Botón principal grande */}
-      <div className="flex shrink-0 items-center gap-5">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-5">
         <span
           title="Idioma: Español"
-          className="hidden items-center gap-2 rounded-full px-3.5 py-2 text-base font-semibold text-espuma/85 sm:inline-flex"
+          className="hidden items-center gap-2 rounded-full px-3.5 py-2 text-base font-semibold text-espuma/85 xl:inline-flex"
         >
           <svg
             width="22"
@@ -79,30 +79,35 @@ export function PublicNav({
           ES
         </span>
 
-        <Link
-          href={action.href}
-          title={action.label}
-          className="inline-flex items-center gap-2.5 rounded-control px-4 py-2.5 text-lg font-semibold text-espuma/90 transition-colors hover:bg-marea hover:text-espuma"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            aria-hidden="true"
+        {current !== action.href && (
+          <Link
+            href={action.href}
+            title={action.label}
+            className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-control px-4 py-2.5 text-lg font-semibold text-espuma/90 transition-colors hover:bg-marea hover:text-espuma"
           >
-            <circle cx="12" cy="8" r="4" />
-            <path d="M5 20a7 7 0 0 1 14 0" />
-          </svg>
-          <span className="hidden sm:inline">{action.label}</span>
-        </Link>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M5 20a7 7 0 0 1 14 0" />
+            </svg>
+            <span className="hidden sm:inline">{action.label}</span>
+          </Link>
+        )}
 
         {current !== "/laboratorio" && (
           <Link
             href="/laboratorio"
-            className={buttonClasses("primary", "px-6 py-3 text-lg font-bold")}
+            className={buttonClasses(
+              "primary",
+              "whitespace-nowrap px-3 py-2 text-base font-bold sm:px-6 sm:py-3 sm:text-lg",
+            )}
           >
             Empieza gratis
           </Link>

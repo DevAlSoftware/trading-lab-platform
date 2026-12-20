@@ -25,7 +25,7 @@ export const WATCH_BOARD: WatchBoard = {
       when: "Hoy · 10:00 · Práctica",
       title: "Se cumplió tu regla de entrada: Cruce de medias 20/50 en XAUUSD H1.",
       detail:
-        "Tu stop sería 2 × ATR y tu riesgo, 1 % de la cuenta. Revisá el contexto y decidí vos.",
+        "Tu stop sería 2 × ATR y tu riesgo, 1 % de la cuenta. Revisa el contexto y decide tú.",
     },
   ],
 };
