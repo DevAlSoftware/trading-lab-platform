@@ -43,3 +43,49 @@
     outline-offset: 2px;
   }
 }
+
+@keyframes beacon-sweep {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-24deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(-50%) rotate(24deg);
+    opacity: 0.85;
+  }
+}
+
+@keyframes lamp-pulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateX(-50%) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-beacon {
+  animation: beacon-sweep 10s ease-in-out infinite;
+}
+
+.animate-lamp {
+  animation: lamp-pulse 5s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float-slow 6s ease-in-out infinite;
+}
