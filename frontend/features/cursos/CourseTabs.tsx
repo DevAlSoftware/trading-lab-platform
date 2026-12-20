@@ -24,7 +24,7 @@ export function CourseTabs({
           return (
             <li key={course.id}>
               <Link
-                href={`/cursos/${next.id}`}
+                href={`/aprender/leccion/${next.id}`}
                 aria-current={current ? "true" : undefined}
                 className={cn(
                   "flex h-full flex-col gap-1.5 rounded-card border bg-marea p-4 transition-colors",

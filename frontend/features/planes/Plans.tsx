@@ -7,7 +7,7 @@ import { PlanCard } from "./PlanCard";
 
 export function Plans({ plans, features }: PlanCatalog) {
   return (
-    <PublicShell current="/planes" action={{ href: "/panel", label: "Mi panel" }}>
+    <PublicShell current="/planes" action={{ href: "/hoy", label: "Hoy" }}>
       <main className="flex flex-col gap-14">
         <div className="flex max-w-[760px] flex-col gap-3.5">
           <h1 className="text-[52px] leading-[1.08] font-bold tracking-tight">

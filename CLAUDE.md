@@ -31,8 +31,11 @@ Limitaciones conocidas:
 - El front tiene datos simulados (ver abajo). Sin usuarios reales, base de datos, pagos ni IA integrada.
 
 ## Front (`frontend/`)
-Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. La fuente de verdad visual es
-`BRIEF_FRONT.md` + `diseno-referencia/`; se avanza por los pasos del §8 del brief (hecho: los 7 pasos).
+Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. El diseño actual NO se cambia: las
+pantallas nuevas se arman con los componentes existentes. Estructura y lógica: `ESTRUCTURA_FRONT.md`
+(reemplaza a briefs anteriores), por los pasos de su §9 y con visto bueno (hecho: menú, paso 1).
+- Menú: `components/layout/AppShell.tsx` y `APP_NAV` en `lib/brand.ts`. Las rutas viejas redirigen
+  (`next.config.ts`).
 - `app/` rutas, `components/ui` y `components/layout` base, `features/<espacio>`, `lib/`.
 - Sesión y contador SIMULADOS en `lib/api` (localStorage); las rutas del panel van en `app/(panel)/`.
 - Nombres y textos de marca en `lib/brand.ts`; tokens de diseño en `app/globals.css`.

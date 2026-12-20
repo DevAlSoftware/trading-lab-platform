@@ -27,7 +27,7 @@ export function SignIn() {
               Ya entraste como <strong>{session.name}</strong>.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href={session.role ? "/panel" : "/rol"} className={buttonClasses()}>
+              <Link href={session.role ? "/hoy" : "/rol"} className={buttonClasses()}>
                 Seguir
               </Link>
               <Button variant="secondary" onClick={signOut}>

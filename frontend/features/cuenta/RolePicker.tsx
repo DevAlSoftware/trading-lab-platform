@@ -13,7 +13,7 @@ export function RolePicker() {
   if (!session) return null;
 
   return (
-    <PublicShell current="/rol" action={{ href: "/panel", label: "Mi panel" }}>
+    <PublicShell current="/rol" action={{ href: "/hoy", label: "Hoy" }}>
       <main className="flex flex-col gap-14">
         <div className="flex max-w-[860px] flex-col gap-3.5">
           <span className="text-[15px] text-bruma">Paso 2 de 2 · Tu cuenta ya está creada</span>

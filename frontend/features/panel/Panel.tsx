@@ -61,7 +61,7 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
           />
         </div>
       ),
-      href: "/cursos",
+      href: "/aprender",
       cta: "Seguir aprendiendo",
       link: "Ir a El Puerto →",
     },
@@ -93,7 +93,7 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
           </p>
         </div>
       ),
-      href: "/disciplina",
+      href: "/bitacora",
       cta: "Ir a La Torre",
       link: "Ir a La Torre →",
     },
@@ -106,7 +106,7 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-linea pb-5">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-2.5">
-            <Eyebrow>Mi panel</Eyebrow>
+            <Eyebrow>Hoy en la isla</Eyebrow>
             <Tag tone="lampara">Vista de ejemplo</Tag>
           </div>
           <h1 className="text-3xl font-bold lg:text-[36px]">

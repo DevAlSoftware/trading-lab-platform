@@ -17,27 +17,24 @@ export const PLACEHOLDERS = {
   gateway: "pasarela local",
 } as const;
 
-export const PANEL_NAV = [
-  {
-    group: "Principal",
-    items: [{ href: "/panel", label: "Mi panel", hint: "Resumen y progreso" }],
-  },
-  {
-    group: "Ruta de aprendizaje",
-    items: [
-      { href: "/cursos", label: "El Puerto", hint: "Cursos y lecciones" },
-      { href: "/laboratorio", label: "El Astillero", hint: "Laboratorio de pruebas" },
-      { href: "/disciplina", label: "La Torre", hint: "Diario y psicotrading" },
-    ],
-  },
-  {
-    group: "Herramientas",
-    items: [{ href: "/avanzado", label: "La Vigía", hint: "Alertas con tus reglas" }],
-  },
+/** Las cinco entradas fijas de la app; el detalle es la zona de la historia. */
+export const APP_NAV = [
+  { href: "/hoy", label: "Hoy", hint: "La isla" },
+  { href: "/aprender", label: "Aprender", hint: "El Puerto" },
+  { href: "/laboratorio", label: "Laboratorio", hint: "El Astillero" },
+  { href: "/vigilancia", label: "Vigilancia", hint: "La Vigía" },
+  { href: "/bitacora", label: "Bitácora", hint: "La Torre" },
+] as const;
+
+/** Fuera del menú principal, en el menú de usuario. */
+export const ACCOUNT_NAV = [
+  { href: "/cuenta/perfil", label: "Perfil" },
+  { href: "/cuenta/plan", label: "Mi plan" },
+  { href: "/planes", label: "Planes" },
 ] as const;
 
 export const PUBLIC_NAV = [
-  { href: "/cursos", label: "Cursos" },
+  { href: "/aprender", label: "Cursos" },
   { href: "/laboratorio", label: "Laboratorio" },
   { href: "/planes", label: "Planes" },
 ] as const;

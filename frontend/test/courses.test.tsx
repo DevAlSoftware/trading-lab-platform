@@ -16,7 +16,7 @@ describe("cursos", () => {
     expect(screen.getByRole("note").textContent).toContain("No es asesoría de inversión");
   });
 
-  it("en /cursos, marcar como hecha no salta de lección", () => {
+  it("en /aprender, marcar como hecha no salta de lección", () => {
     render(<CourseView courses={COURSES} />);
     fireEvent.click(screen.getByRole("button", { name: "Marcar como hecha" }));
     expect(screen.getByRole("heading", { name: /^Lección 3:/ })).toBeTruthy();
@@ -33,10 +33,10 @@ describe("cursos", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain(COURSES[1].title);
     expect(screen.queryByRole("link", { name: "← Anterior" })).toBeNull();
     const next = screen.getByRole("link", { name: "Siguiente →" });
-    expect(next.getAttribute("href")).toBe("/cursos/indicadores-2");
+    expect(next.getAttribute("href")).toBe("/aprender/leccion/indicadores-2");
   });
 
-  it("en /cursos se abre el curso del perfil", () => {
+  it("en /aprender se abre el curso del perfil", () => {
     signIn("Ana", "ana@ejemplo.test");
     setRole("disciplinado");
     render(<CourseView courses={COURSES} />);

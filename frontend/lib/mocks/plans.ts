@@ -23,7 +23,7 @@ export const PLAN_CATALOG: PlanCatalog = {
       monthly: true,
       includes:
         "Todos los cursos y plantillas de Excel · Más pruebas al día · Oro y Nasdaq · Explicaciones con IA (con tope) · La Torre: diario y límites",
-      cta: { label: "Elegir Navegante", href: "/panel" },
+      cta: { label: "Elegir Navegante", href: "/hoy" },
       recommended: true,
     },
     {
@@ -34,7 +34,7 @@ export const PLAN_CATALOG: PlanCatalog = {
       monthly: true,
       includes:
         "Todo lo de Navegante · La Vigía: vigilias y avisos con tus reglas · Más mercados a medida que se sumen · Mayor tope de IA",
-      cta: { label: "Elegir Capitán", href: "/avanzado" },
+      cta: { label: "Elegir Capitán", href: "/vigilancia" },
     },
   ],
   features: [

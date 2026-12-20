@@ -20,9 +20,9 @@ afterEach(() => {
 
 describe("redirección por rol", () => {
   it.each([
-    ["explorador", "/cursos"],
+    ["explorador", "/aprender"],
     ["estratega", "/laboratorio"],
-    ["disciplinado", "/disciplina"],
+    ["disciplinado", "/bitacora"],
   ])("%s lleva a %s y queda guardado", (id, href) => {
     signIn("Ana", "ana@ejemplo.test");
     render(<RolePicker />);
@@ -35,9 +35,9 @@ describe("redirección por rol", () => {
   });
 
   it.each<[RoleId, string]>([
-    ["explorador", "/cursos"],
+    ["explorador", "/aprender"],
     ["estratega", "/laboratorio"],
-    ["disciplinado", "/disciplina"],
+    ["disciplinado", "/bitacora"],
   ])("el panel destaca el paso de %s", (id, href) => {
     signIn("Ana", "ana@ejemplo.test");
     setRole(id);

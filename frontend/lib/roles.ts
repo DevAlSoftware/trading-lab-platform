@@ -5,7 +5,7 @@ export const ROLES = [
     title: "Quiero entender desde cero",
     text: "Qué es el trading, cómo se mueven el oro y el Nasdaq, y a aprender sin humo.",
     cta: "Entrar al Puerto →",
-    href: "/cursos",
+    href: "/aprender",
     courseId: "fundamentos",
   },
   {
@@ -23,7 +23,7 @@ export const ROLES = [
     title: "Quiero respetar mi plan",
     text: "Límites diarios, bitácora y psicotrading para no sobreoperar.",
     cta: "Subir a La Torre →",
-    href: "/disciplina",
+    href: "/bitacora",
     courseId: "riesgo",
   },
 ] as const;

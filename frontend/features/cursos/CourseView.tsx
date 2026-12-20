@@ -104,7 +104,7 @@ export function CourseView({ courses, lessonId }: { courses: Course[]; lessonId?
               <div className="flex items-center gap-2 text-sm">
                 {prevLesson && (
                   <Link
-                    href={`/cursos/${prevLesson.id}`}
+                    href={`/aprender/leccion/${prevLesson.id}`}
                     className="rounded-control border border-linea px-3 py-2 text-bruma hover:text-espuma"
                   >
                     ← Anterior
@@ -112,7 +112,7 @@ export function CourseView({ courses, lessonId }: { courses: Course[]; lessonId?
                 )}
                 {nextLesson && (
                   <Link
-                    href={`/cursos/${nextLesson.id}`}
+                    href={`/aprender/leccion/${nextLesson.id}`}
                     className="rounded-control border border-linea px-3 py-2 text-bruma hover:text-espuma"
                   >
                     Siguiente →
