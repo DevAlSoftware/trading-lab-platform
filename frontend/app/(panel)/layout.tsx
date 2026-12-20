@@ -13,7 +13,6 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
       <div id="contenido" tabIndex={-1} className="min-w-0 flex-1">
         <div className="mx-auto w-full max-w-[1680px]">{children}</div>
       </div>
-
     </div>
   );
 }

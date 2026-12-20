@@ -109,7 +109,10 @@ export function Landing() {
             <ol className="grid grid-cols-1 gap-8 md:grid-cols-3">
               {STEPS.map((step, index) => (
                 <li key={step.title} className="flex flex-col gap-2.5">
-                  <span aria-hidden="true" className="font-title text-[44px] font-bold text-lampara">
+                  <span
+                    aria-hidden="true"
+                    className="font-title text-[44px] font-bold text-lampara"
+                  >
                     {index + 1}
                   </span>
                   <h3 className="text-[22px] font-bold">{step.title}</h3>
