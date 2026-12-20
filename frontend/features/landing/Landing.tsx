@@ -24,8 +24,8 @@ export function Landing() {
               {BRAND.tagline}
             </h1>
             <p className="text-xl leading-relaxed text-bruma">
-              Aprendé con Mara, armá tus reglas, probalas con datos históricos de oro y Nasdaq, y
-              practicá la disciplina que casi nadie enseña.
+              Aprende con Mara, arma tus reglas, pruébalas con datos históricos de oro y Nasdaq, y
+              practica la disciplina que casi nadie enseña.
             </p>
             <div className="flex flex-wrap gap-3.5">
               <Link href="/entrar" className={buttonClasses("primary", CTA)}>
@@ -83,7 +83,7 @@ export function Landing() {
         </figure>
 
         <section className="flex flex-col items-start gap-4">
-          <h2 className={SECTION_TITLE}>Entrá al Puerto</h2>
+          <h2 className={SECTION_TITLE}>Entra al Puerto</h2>
           <Link href="/entrar" className={buttonClasses("primary", CTA)}>
             Empezar gratis
           </Link>

@@ -16,13 +16,24 @@ export function PublicNav({
       <Logo />
       <nav aria-label="Principal" className="flex flex-wrap items-center gap-6">
         {PUBLIC_NAV.filter((item) => item.href !== current).map((item) => (
-          <Link key={item.href} href={item.href} className="text-bruma hover:text-espuma">
+          <Link
+            key={item.href}
+            href={item.href}
+            className="text-sm font-medium text-bruma hover:text-espuma"
+          >
             {item.label}
           </Link>
         ))}
-        <Link href={action.href} className={buttonClasses("secondary", "px-5 py-2.5")}>
-          {action.label}
-        </Link>
+        <div className="flex items-center gap-3">
+          {current !== "/laboratorio" && (
+            <Link href="/laboratorio" className={buttonClasses("primary", "px-4 py-2 text-sm")}>
+              Probar gratis
+            </Link>
+          )}
+          <Link href={action.href} className={buttonClasses("secondary", "px-4 py-2 text-sm")}>
+            {action.label}
+          </Link>
+        </div>
       </nav>
     </header>
   );

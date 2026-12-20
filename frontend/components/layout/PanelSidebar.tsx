@@ -6,43 +6,57 @@ import { cn } from "@/components/ui/cn";
 import { PANEL_NAV } from "@/lib/brand";
 import { Logo } from "./Logo";
 
-const LINK = "rounded-control px-3.5 py-3";
-
 export function PanelSidebar({ planName = "Gratis" }: { planName?: string }) {
   const pathname = usePathname();
-  // Panel y La Torre comparten ruta: solo se marca el primero.
-  const current = PANEL_NAV.findIndex(
-    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
-  );
 
   return (
-    <aside className="flex w-full shrink-0 flex-col gap-1.5 border-b border-linea px-5 py-7 lg:w-[250px] lg:border-r lg:border-b-0">
-      <div className="mb-5">
-        <Logo />
+    <aside className="flex w-full shrink-0 flex-col justify-between border-b border-linea px-5 py-7 lg:w-[270px] lg:border-r lg:border-b-0">
+      <div className="flex flex-col gap-6">
+        <div className="px-2">
+          <Logo />
+        </div>
+
+        <nav aria-label="Panel" className="flex flex-col gap-6">
+          {PANEL_NAV.map((section) => (
+            <div key={section.group} className="flex flex-col gap-1.5">
+              <span className="px-3 text-xs font-semibold tracking-wider text-bruma/70 uppercase">
+                {section.group}
+              </span>
+              {section.items.map((item) => {
+                const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "flex flex-col rounded-control px-3.5 py-2.5 transition-colors",
+                      isActive
+                        ? "bg-marea text-espuma"
+                        : "text-bruma hover:bg-marea/50 hover:text-espuma",
+                    )}
+                  >
+                    <span className={cn("text-sm", isActive ? "font-semibold" : "font-medium")}>
+                      {item.label}
+                    </span>
+                    <span className="text-xs text-bruma/80">{item.hint}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
+        </nav>
       </div>
-      <nav aria-label="Panel" className="flex flex-col gap-1.5">
-        {PANEL_NAV.map((item, index) => (
-          <Link
-            key={item.label}
-            href={item.href}
-            aria-current={index === current ? "page" : undefined}
-            className={cn(
-              LINK,
-              index === current
-                ? "bg-marea font-semibold text-espuma"
-                : "text-bruma hover:text-espuma",
-            )}
-          >
-            {item.label}
-          </Link>
-        ))}
+
+      <div className="mt-6 flex flex-col gap-2 border-t border-linea pt-5">
         <Link
           href="/planes"
-          className={cn(LINK, "mt-5 border border-linea text-bruma hover:text-espuma")}
+          className="flex items-center justify-between rounded-control border border-linea bg-marea/40 px-3.5 py-3 text-sm text-bruma transition-colors hover:border-lampara/50 hover:text-espuma"
         >
-          Mi plan: {planName}
+          <span>Plan actual</span>
+          <span className="font-semibold text-lampara">{planName}</span>
         </Link>
-      </nav>
+      </div>
     </aside>
   );
 }
