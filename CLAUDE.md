@@ -28,15 +28,16 @@ Backend en Python 3.12 + FastAPI, en `backend/`:
 Limitaciones conocidas:
 - Sin datos reales todavía: la API usa datos SINTÉTICOS (sus resultados no significan nada).
 - Costos de los instrumentos de ejemplo: calibrar con el bróker real.
-- El front tiene datos simulados (ver abajo). Sin usuarios reales, base de datos, pagos ni IA integrada.
+- El front v2 está en construcción (ver abajo). Sin usuarios reales, base de datos, pagos ni IA integrada.
 
 ## Front (`frontend/`)
-Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. La fuente de verdad visual es
-`BRIEF_FRONT.md` + `diseno-referencia/`; se avanza por los pasos del §8 del brief (hecho: los 7 pasos).
-- `app/` rutas, `components/ui` y `components/layout` base, `features/<espacio>`, `lib/`.
-- Sesión y contador SIMULADOS en `lib/api` (localStorage); las rutas del panel van en `app/(panel)/`.
-- Nombres y textos de marca en `lib/brand.ts`; tokens de diseño en `app/globals.css`.
-- El Laboratorio usa la API real; si no responde muestra `lib/mocks/backtest.ts` como "datos de ejemplo".
+Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. Se está rehaciendo con la versión 2 del
+diseño: la fuente de verdad visual es `BRIEF_FRONT.md` + `diseno-referencia/`, y se avanza por
+los pasos del §9 del brief, uno a la vez y con visto bueno (hecho: paso 1).
+- `app/` rutas, `components/ui`, `components/brand`, `components/layout`, `features/<espacio>`.
+- `lib/brand.ts` (nombres y datos pendientes entre corchetes), `lib/texts/` (textos, en tuteo),
+  `lib/navigation.ts` (las 5 entradas), `lib/markets.ts`; tokens en `app/globals.css`.
+- Dónde van las pantallas futuras: ver `frontend/README.md`.
 - Antes de dar algo por terminado: `npm run format:check`, `lint`, `test`, `build` y `typecheck`
   (el CI corre los mismos).
 
@@ -71,10 +72,8 @@ Todo cambio de comportamiento del motor necesita una prueba nueva en `backend/te
 - No cambiar la arquitectura ni reescribir módulos sin explicar por qué antes.
 
 ## Qué sigue (en este orden)
-1. (HECHO) Front mínimo (Next.js + TypeScript) en `frontend/`: formulario para armar la estrategia,
-   resultados (métricas, curva de capital, operaciones), avisos y disclaimer visibles.
-   Debe consumir la API existente sin cambiar el motor. Habilitar CORS para http://localhost:3000
-   (ya está en la configuración por defecto).
+1. (EN CURSO) Front v2 según `BRIEF_FRONT.md`, paso a paso. Consume la API existente sin cambiar el
+   motor; CORS para http://localhost:3000 ya está en la configuración por defecto.
 2. Datos reales de XAUUSD y NAS100 en `data/` (formato `SIMBOLO_TIMEFRAME.csv`, ver `data/README.md`)
    y calibrar costos con el bróker de la hermana del dueño (trader profesional).
 3. Usuarios y planes (PostgreSQL + SQLAlchemy 2 + Alembic), diario de operaciones, calculadora de riesgo.

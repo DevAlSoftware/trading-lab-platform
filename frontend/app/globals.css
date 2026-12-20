@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Tokens de diseño (BRIEF_FRONT.md §4). Tema oscuro único. */
+@theme {
+  --color-noche: #0b1b2b;
+  --color-marea: #12283d;
+  --color-lampara: #f5b544;
+  --color-bahia: #3cc1b8;
+  --color-coral: #f0735a;
+  --color-espuma: #f4f1ea;
+  --color-bruma: #a9b8c6;
+  --color-linea: #23405a;
+
+  /* Solo para la ilustración de la isla. */
+  --color-cielo: #0f2740;
+  --color-cielo-alto: #0d2238;
+  --color-mar-hondo: #0f2438;
+  --color-roca: #1b3a55;
+  --color-pradera: #256b6a;
+  --color-madera: #8a5a3c;
+  --color-apagada: #5e7a92;
+
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-panel: 22px;
+  --radius-hero: 26px;
+}
+
+@theme inline {
+  --font-title: var(--font-space-grotesk), sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--color-noche);
+    color: var(--color-espuma);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-title);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lampara);
+    outline-offset: 2px;
+  }
+}
