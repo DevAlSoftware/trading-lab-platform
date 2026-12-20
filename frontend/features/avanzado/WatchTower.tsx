@@ -2,26 +2,26 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { addEntry, dayStatus, useDiscipline } from "@/lib/api/discipline";
 import { Button, buttonClasses } from "@/components/ui/Button";
 import { Card, Eyebrow } from "@/components/ui/Card";
 import { RiskNotice } from "@/components/ui/RiskNotice";
-import type { PanelSummary } from "@/lib/api/panel";
-import type { WatchBoard } from "@/lib/api/watch";
+import { toggleWatch, useWatchBoard } from "@/lib/api/watch";
+import { Tag } from "@/components/ui/Tag";
 import { WatchCard } from "./WatchCard";
 
-export function WatchTower({
-  board,
-  limits,
-}: {
-  board: WatchBoard;
-  limits: PanelSummary["limits"];
-}) {
-  const [watches, setWatches] = useState(board.watches);
+export function WatchTower() {
+  const board = useWatchBoard();
+  const data = useDiscipline();
   const [ignored, setIgnored] = useState<string[]>([]);
   const [noted, setNoted] = useState<string[]>([]);
 
+  if (!data) return null;
+  const { watches } = board;
+  const { limits } = data;
+  const today = dayStatus(data);
   // Regla de La Torre: con el límite del día cumplido, no se muestran avisos.
-  const limitReached = limits.trades >= limits.maxTrades;
+  const limitReached = today.reached;
   const alerts = board.alerts.filter(
     (alert) =>
       !ignored.includes(alert.id) && watches.some((w) => w.id === alert.watchId && w.active),
@@ -41,26 +41,18 @@ export function WatchTower({
       <p className="rounded-notice border border-lampara px-[18px] py-3.5 text-sm leading-normal">
         <strong className="text-lampara">Pantalla de diseño.</strong> Los avisos en vivo necesitan
         un proveedor de datos de mercado y revisión legal antes de abrirse al público. Por ahora
-        esta zona funciona en <strong>modo práctica</strong>: repasa datos históricos como si fueran
-        en vivo.
+        esta zona funciona en <strong>modo práctica</strong>: los avisos que ves son de ejemplo y no
+        salen de datos de mercado.
       </p>
 
       <div className="flex flex-wrap items-start gap-5">
         <section className="flex flex-[1_1_360px] flex-col gap-4">
           <h2 className="text-xl font-bold">Mis vigilias</h2>
           {watches.map((watch) => (
-            <WatchCard
-              key={watch.id}
-              watch={watch}
-              onToggle={() =>
-                setWatches(
-                  watches.map((w) => (w.id === watch.id ? { ...w, active: !w.active } : w)),
-                )
-              }
-            />
+            <WatchCard key={watch.id} watch={watch} onToggle={() => toggleWatch(watch.id)} />
           ))}
-          <Link href="/laboratorio" className={buttonClasses("primary", "self-start")}>
-            Nueva vigilia desde el Laboratorio
+          <Link href="/vigilancia/nueva" className={buttonClasses("primary", "self-start")}>
+            Nueva vigilia
           </Link>
           <p className="text-[13px] text-bruma">
             Solo se pueden vigilar estrategias que ya probaste antes.
@@ -84,7 +76,16 @@ export function WatchTower({
                 <div className="flex flex-wrap gap-2.5">
                   <Button
                     disabled={noted.includes(alert.id)}
-                    onClick={() => setNoted([...noted, alert.id])}
+                    onClick={() => {
+                      addEntry({
+                        kind: "note",
+                        market: watches.find((w) => w.id === alert.watchId)?.name ?? "",
+                        resultPct: 0,
+                        followedPlan: true,
+                        text: alert.title,
+                      });
+                      setNoted([...noted, alert.id]);
+                    }}
                   >
                     {noted.includes(alert.id) ? "Anotado ✓" : "Anotar en mi diario"}
                   </Button>
@@ -94,7 +95,7 @@ export function WatchTower({
                 </div>
                 {noted.includes(alert.id) && (
                   <p role="status" className="text-[13px] text-bruma">
-                    Es una simulación: el diario todavía no guarda nada.
+                    Quedó como nota en tu diario. No cuenta como operación.
                   </p>
                 )}
               </Card>
@@ -103,12 +104,27 @@ export function WatchTower({
           <Card className="gap-2 p-[22px]">
             <h3 className="text-[17px] font-bold text-bahia">La Torre te cuida</h3>
             <p className="text-[15px] leading-normal text-bruma">
-              Hoy llevas {limits.trades} de {limits.maxTrades} operaciones permitidas por tus
-              límites. Al llegar a {limits.maxTrades}, los avisos se pausan hasta mañana.
+              Hoy llevas {today.trades} de {limits.maxTrades} operaciones y {today.lossPct} % de
+              pérdida de {limits.maxDailyLossPct} %. Al llegar a un límite, los avisos se pausan
+              hasta mañana.
             </p>
           </Card>
         </section>
       </div>
+
+      <Card className="gap-2 p-[22px]">
+        <h2 className="text-lg font-bold">Vigilancia en vivo y conexión con MT5</h2>
+        <div>
+          <Tag>Próximamente</Tag>
+        </div>
+        <p className="text-sm text-bruma">
+          Mira también el{" "}
+          <Link href="/mercado/calendario" className="font-semibold text-lampara hover:underline">
+            calendario económico
+          </Link>
+          .
+        </p>
+      </Card>
 
       <div className="mt-auto">
         <RiskNotice variant="watch" />

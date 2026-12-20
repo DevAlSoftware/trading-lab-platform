@@ -18,7 +18,7 @@ export function SignIn() {
   const [email, setEmail] = useState("");
 
   return (
-    <PublicShell current="/entrar">
+    <PublicShell current="/empezar">
       <main className="mx-auto flex w-full max-w-xl flex-col gap-7">
         <h1 className="text-4xl font-bold">Entra a la isla</h1>
         {session ? (
@@ -27,7 +27,7 @@ export function SignIn() {
               Ya entraste como <strong>{session.name}</strong>.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href={session.role ? "/panel" : "/rol"} className={buttonClasses()}>
+              <Link href={session.role ? "/hoy" : "/empezar/camino"} className={buttonClasses()}>
                 Seguir
               </Link>
               <Button variant="secondary" onClick={signOut}>
@@ -41,7 +41,7 @@ export function SignIn() {
             onSubmit={(e) => {
               e.preventDefault();
               signIn(name.trim(), email.trim());
-              router.push("/rol");
+              router.push("/empezar/camino");
             }}
           >
             <p className="text-bruma">

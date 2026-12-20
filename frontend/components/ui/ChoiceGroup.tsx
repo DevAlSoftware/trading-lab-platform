@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { Button } from "./Button";
+import { LockIcon } from "./LockIcon";
 
 export function ChoiceGroup<T extends string>({
   label,
@@ -8,7 +9,7 @@ export function ChoiceGroup<T extends string>({
   onChange,
 }: {
   label: string;
-  options: { value: T; label: string }[];
+  options: { value: T; label: string; locked?: boolean }[];
   value: T;
   onChange: (value: T) => void;
 }) {
@@ -26,9 +27,11 @@ export function ChoiceGroup<T extends string>({
               key={option.value}
               variant={selected ? "primary" : "secondary"}
               aria-pressed={selected}
-              className={`px-4 py-2 text-sm ${selected ? "" : "bg-noche"}`}
+              disabled={option.locked}
+              className={`gap-2 px-4 py-2 text-sm ${selected ? "" : "bg-noche"}`}
               onClick={() => onChange(option.value)}
             >
+              {option.locked && <LockIcon />}
               {option.label}
             </Button>
           );

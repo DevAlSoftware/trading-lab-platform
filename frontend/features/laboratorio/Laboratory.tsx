@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/Button";
 import { Card, Eyebrow } from "@/components/ui/Card";
 import { RiskNotice } from "@/components/ui/RiskNotice";
 import { RunCounter } from "@/features/cuenta/RunCounter";
@@ -11,19 +13,28 @@ import {
   runBacktest,
   type BacktestReport,
 } from "@/lib/api";
+import { usePlan } from "@/lib/api/plan";
+import { unlockingPlan } from "@/lib/plans";
+import { saveStrategy, saveTest } from "@/lib/api/library";
 import { registerRun } from "@/lib/api/usage";
 import { EXAMPLE_INDICATORS, EXAMPLE_INSTRUMENTS, EXAMPLE_REPORT } from "@/lib/mocks/backtest";
 import { Results } from "./Results";
 import { StrategyForm } from "./StrategyForm";
-import { INITIAL_STATE, toRequest } from "./strategy";
+import { INITIAL_STATE, toRequest, type FormState } from "./strategy";
 
 interface Run {
   report: BacktestReport;
   request: string;
 }
 
-export function Laboratory() {
-  const [form, setForm] = useState(INITIAL_STATE);
+export function Laboratory({ initial }: { initial?: { form: FormState; hypothesis?: string } }) {
+  const [draft, setForm] = useState(initial?.form ?? INITIAL_STATE);
+  const [hypothesis, setHypothesis] = useState(initial?.hypothesis ?? "");
+  const [savedDraft, setSavedDraft] = useState("");
+  const [testId, setTestId] = useState("");
+  const hasNasdaq = usePlan().can("nasdaq") === "yes";
+  // Si el plan deja de incluir el mercado elegido, se vuelve al oro.
+  const form = hasNasdaq || draft.symbol !== "NAS100" ? draft : { ...draft, symbol: "XAUUSD" };
   // Si la API no responde, el formulario igual funciona con estas listas.
   const [instruments, setInstruments] = useState(EXAMPLE_INSTRUMENTS);
   const [indicators, setIndicators] = useState(EXAMPLE_INDICATORS);
@@ -44,11 +55,14 @@ export function Laboratory() {
   async function submit() {
     setRunning(true);
     setError("");
+    setTestId("");
     const body = toRequest(form);
     const request = JSON.stringify(body);
     try {
-      setRun({ report: await runBacktest(body), request });
+      const report = await runBacktest(body);
+      setRun({ report, request });
       registerRun();
+      setTestId(saveTest(form, hypothesis, report));
     } catch (e) {
       if (e instanceof ApiError && e.unavailable) {
         setRun({ report: EXAMPLE_REPORT, request });
@@ -61,6 +75,7 @@ export function Laboratory() {
     }
   }
 
+  const snapshot = JSON.stringify([draft, hypothesis]);
   const stale = run !== null && run.request !== JSON.stringify(toRequest(form));
 
   return (
@@ -80,9 +95,27 @@ export function Laboratory() {
             instruments={instruments}
             indicators={indicators}
             running={running}
+            hypothesis={hypothesis}
+            onHypothesis={setHypothesis}
+            nasdaqLockedIn={hasNasdaq ? undefined : unlockingPlan("nasdaq")?.name}
             onChange={setForm}
             onSubmit={submit}
           />
+          {draft.symbol !== form.symbol && (
+            <p className="rounded-notice border border-lampara px-5 py-3 text-sm">
+              Esta estrategia usa Nasdaq, que tu plan no incluye: se probará con Oro.
+            </p>
+          )}
+          <Button
+            variant="secondary"
+            disabled={savedDraft === snapshot}
+            onClick={() => {
+              saveStrategy(draft, hypothesis);
+              setSavedDraft(snapshot);
+            }}
+          >
+            {savedDraft === snapshot ? "Guardada ✓" : "Guardar estrategia"}
+          </Button>
         </div>
 
         <section aria-label="Resultados" className="flex min-w-0 flex-col gap-5 lg:col-span-7">
@@ -104,6 +137,15 @@ export function Laboratory() {
               Cambiaste la estrategia: estos resultados son de la versión anterior. Presiona{" "}
               <strong>Probar estrategia</strong> para actualizar.
             </p>
+          )}
+
+          {testId && (
+            <Link
+              href={`/laboratorio/prueba/${testId}`}
+              className="text-sm font-semibold text-lampara hover:underline"
+            >
+              Esta prueba quedó guardada: ver aparte →
+            </Link>
           )}
 
           {run ? (

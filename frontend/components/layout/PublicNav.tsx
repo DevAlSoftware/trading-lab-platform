@@ -4,7 +4,7 @@ import { PUBLIC_NAV } from "@/lib/brand";
 import { Logo } from "./Logo";
 
 export function PublicNav({
-  action = { href: "/entrar", label: "Entrar" },
+  action = { href: "/empezar", label: "Entrar" },
   current,
 }: {
   /** Ruta actual: no se repite en el menú. */
@@ -101,9 +101,9 @@ export function PublicNav({
           </Link>
         )}
 
-        {current !== "/laboratorio" && (
+        {current !== "/empezar" && (
           <Link
-            href="/laboratorio"
+            href="/empezar"
             className={buttonClasses(
               "primary",
               "whitespace-nowrap px-3 py-2 text-base font-bold sm:px-6 sm:py-3 sm:text-lg",

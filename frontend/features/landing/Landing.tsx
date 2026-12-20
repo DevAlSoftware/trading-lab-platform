@@ -71,7 +71,7 @@ export function Landing() {
                 practica la disciplina que casi nadie enseña.
               </p>
               <div className="flex flex-wrap gap-3.5 pt-1">
-                <Link href="/entrar" className={buttonClasses("primary", CTA)}>
+                <Link href="/empezar" className={buttonClasses("primary", CTA)}>
                   Empezar gratis
                 </Link>
                 <Link href="/laboratorio" className={buttonClasses("secondary", CTA)}>
@@ -79,7 +79,13 @@ export function Landing() {
                 </Link>
               </div>
               <span className="text-sm text-bruma">
-                Plan gratis: {PLACEHOLDERS.limit} pruebas al día. Sin tarjeta.
+                Plan gratis: {PLACEHOLDERS.limit} pruebas al día con oro. Sin tarjeta.{" "}
+                <Link
+                  href="/que-es-el-trading"
+                  className="font-semibold text-lampara hover:underline"
+                >
+                  ¿Qué es el trading?
+                </Link>
               </span>
             </div>
 
@@ -134,7 +140,7 @@ export function Landing() {
 
           <section className="flex flex-col items-start gap-4">
             <h2 className={SECTION_TITLE}>Entra al Puerto</h2>
-            <Link href="/entrar" className={buttonClasses("primary", CTA)}>
+            <Link href="/empezar" className={buttonClasses("primary", CTA)}>
               Empezar gratis
             </Link>
           </section>

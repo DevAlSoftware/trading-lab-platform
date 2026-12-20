@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { buttonClasses } from "@/components/ui/Button";
 import { cn } from "@/components/ui/cn";
-import type { Plan } from "@/lib/api/plans";
+import type { Plan } from "@/lib/plans";
 
 export function PlanCard({ plan }: { plan: Plan }) {
   return (

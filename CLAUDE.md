@@ -31,10 +31,23 @@ Limitaciones conocidas:
 - El front tiene datos simulados (ver abajo). Sin usuarios reales, base de datos, pagos ni IA integrada.
 
 ## Front (`frontend/`)
-Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. La fuente de verdad visual es
-`BRIEF_FRONT.md` + `diseno-referencia/`; se avanza por los pasos del §8 del brief (hecho: los 7 pasos).
+Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. El diseño actual NO se cambia: las
+pantallas nuevas se arman con los componentes existentes. Estructura y lógica: `ESTRUCTURA_FRONT.md`
+(reemplaza a briefs anteriores), por los pasos de su §9 y con visto bueno (hecho: pasos 1 a 7).
+- Menú: `components/layout/AppShell.tsx` y `APP_NAV` en `lib/brand.ts`. Las rutas viejas redirigen
+  (`next.config.ts`).
 - `app/` rutas, `components/ui` y `components/layout` base, `features/<espacio>`, `lib/`.
-- Sesión y contador SIMULADOS en `lib/api` (localStorage); las rutas del panel van en `app/(panel)/`.
+- Planes: matriz única en `lib/plans.ts`; las pantallas preguntan con `usePlan().can/limit`
+  (`lib/api/plan.ts`) o `PlanGate`, nunca por el nombre. Precios y límites son marcadores.
+  El selector de plan de `/cuenta/plan` solo existe con `npm run dev`.
+- Estrategias y últimas 5 pruebas en localStorage (`lib/api/library.ts`); lo importado se valida
+  con `features/laboratorio/parse.ts`.
+- Pendiente de definir: precios, límites, duraciones, lecciones gratis (hoy 3, provisional) y la
+  lista de mercados "próximamente". Pendiente de revisión experta: textos de lecciones, glosario y
+  `/que-es-el-trading`.
+- Bitácora en `lib/api/discipline.ts` (racha con 1 escudo, límites del día) y calendario de
+  EJEMPLO detrás de `lib/api/calendar.ts`.
+- Sesión y contador SIMULADOS en `lib/api` (localStorage); las rutas privadas van en `app/(panel)/` y sin sesión mandan a `/empezar`.
 - Nombres y textos de marca en `lib/brand.ts`; tokens de diseño en `app/globals.css`.
 - El Laboratorio usa la API real; si no responde muestra `lib/mocks/backtest.ts` como "datos de ejemplo".
 - Antes de dar algo por terminado: `npm run format:check`, `lint`, `test`, `build` y `typecheck`

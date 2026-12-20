@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { ChoiceGroup } from "@/components/ui/ChoiceGroup";
 import { FIELD } from "@/components/ui/field";
@@ -51,6 +52,9 @@ export function StrategyForm({
   instruments,
   indicators,
   running,
+  hypothesis,
+  onHypothesis,
+  nasdaqLockedIn,
   onChange,
   onSubmit,
 }: {
@@ -58,6 +62,10 @@ export function StrategyForm({
   instruments: Instrument[];
   indicators: string[];
   running: boolean;
+  hypothesis: string;
+  onHypothesis: (value: string) => void;
+  /** Nombre del plan que abre Nasdaq, si el actual no lo incluye. */
+  nasdaqLockedIn?: string;
   onChange: (next: FormState) => void;
   onSubmit: () => void;
 }) {
@@ -80,8 +88,14 @@ export function StrategyForm({
         options={instruments.map((i) => ({
           value: i.symbol,
           label: `${MARKETS[i.symbol] ?? i.name} · ${i.symbol}`,
+          locked: Boolean(nasdaqLockedIn) && i.symbol === "NAS100",
         }))}
       />
+      {nasdaqLockedIn && (
+        <Link href="/planes" className="-mt-3 text-sm font-semibold text-lampara hover:underline">
+          Nasdaq: disponible en {nasdaqLockedIn} →
+        </Link>
+      )}
       <ChoiceGroup
         label="Temporalidad"
         value={form.timeframe}
@@ -232,6 +246,17 @@ export function StrategyForm({
           {instrument.commission_per_lot} por lote. {instrument.note}
         </p>
       )}
+
+      <label className={LABEL}>
+        ¿Qué esperas que pase? (opcional)
+        <textarea
+          className={`${FIELD} py-2 text-espuma`}
+          rows={3}
+          maxLength={500}
+          value={hypothesis}
+          onChange={(e) => onHypothesis(e.target.value)}
+        />
+      </label>
 
       <Button type="submit" className="text-[17px]" disabled={running}>
         {running ? "Probando…" : "Probar estrategia"}

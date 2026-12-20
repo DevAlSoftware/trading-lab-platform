@@ -1,13 +1,14 @@
 import { PublicShell } from "@/components/layout/PublicShell";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Table } from "@/components/ui/Table";
-import type { PlanCatalog } from "@/lib/api/plans";
 import { PLACEHOLDERS } from "@/lib/brand";
+import { comparisonRows, PLANS } from "@/lib/plans";
 import { PlanCard } from "./PlanCard";
 
-export function Plans({ plans, features }: PlanCatalog) {
+export function Plans() {
+  const rows = comparisonRows();
   return (
-    <PublicShell current="/planes" action={{ href: "/panel", label: "Mi panel" }}>
+    <PublicShell current="/planes" action={{ href: "/hoy", label: "Hoy" }}>
       <main className="flex flex-col gap-14">
         <div className="flex max-w-[760px] flex-col gap-3.5">
           <h1 className="text-[52px] leading-[1.08] font-bold tracking-tight">
@@ -20,7 +21,7 @@ export function Plans({ plans, features }: PlanCatalog) {
         </div>
 
         <div className="flex flex-wrap items-stretch gap-5">
-          {plans.map((plan) => (
+          {PLANS.map((plan) => (
             <PlanCard key={plan.id} plan={plan} />
           ))}
         </div>
@@ -29,15 +30,15 @@ export function Plans({ plans, features }: PlanCatalog) {
           <h2 className="text-[34px] font-bold">Comparación</h2>
           <Table
             caption="Comparación de planes"
-            rows={features}
+            rows={rows}
             rowKey={(feature) => feature.name}
             columns={[
               { key: "name", header: "Función", rowHeader: true, cell: (f) => f.name },
-              ...plans.map((plan) => ({
+              ...PLANS.map((plan) => ({
                 key: plan.id,
                 header: plan.name,
                 highlight: plan.recommended,
-                cell: (f: PlanCatalog["features"][number]) => f.values[plan.id],
+                cell: (f: (typeof rows)[number]) => f.values[plan.id],
               })),
             ]}
           />

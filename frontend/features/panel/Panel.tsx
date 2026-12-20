@@ -5,13 +5,18 @@ import { Button, buttonClasses } from "@/components/ui/Button";
 import { Card, Eyebrow } from "@/components/ui/Card";
 import { RiskNotice } from "@/components/ui/RiskNotice";
 import { Tag } from "@/components/ui/Tag";
+import { StreakText } from "@/features/bitacora/Today";
+import { EventList } from "@/features/mercado/Calendar";
 import { useRequireSession } from "@/features/cuenta/useRequireSession";
 import type { Course } from "@/lib/api/courses";
 import type { PanelSummary } from "@/lib/api/panel";
 import { useCompletedLessons } from "@/lib/api/progress";
+import type { CalendarEvent } from "@/lib/api/calendar";
+import { dayStatus, useDiscipline } from "@/lib/api/discipline";
+import { useTests } from "@/lib/api/library";
+import { usePlan } from "@/lib/api/plan";
 import { signOut } from "@/lib/api/session";
 import { useRunsToday } from "@/lib/api/usage";
-import { PLACEHOLDERS } from "@/lib/brand";
 import { findRole } from "@/lib/roles";
 
 const LINK =
@@ -23,13 +28,22 @@ function greeting(hour: number) {
   return "Buenas noches";
 }
 
-export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { courses: Course[] }) {
+export function Panel({
+  courses,
+  events,
+  quote,
+}: PanelSummary & { courses: Course[]; events: CalendarEvent[] }) {
   const completed = useCompletedLessons();
   const session = useRequireSession();
   const runs = useRunsToday();
+  const lastTest = useTests()?.[0];
+  const data = useDiscipline();
+  const plan = usePlan();
 
   // Sin sesión no se pinta nada: así la hora solo se lee en el navegador.
-  if (!session) return null;
+  if (!session || !data) return null;
+  const today = dayStatus(data);
+  const { limits } = data;
 
   const role = findRole(session.role);
   const course = courses.find((c) => c.id === role?.courseId) ?? courses[0];
@@ -61,19 +75,30 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
           />
         </div>
       ),
-      href: "/cursos",
+      href: "/aprender",
       cta: "Seguir aprendiendo",
       link: "Ir a El Puerto →",
     },
     {
       id: "estratega",
       eyebrow: "El Astillero · Última prueba",
-      title: lastTest.name,
-      body: (
+      title: lastTest?.form.name ?? "Todavía no has probado nada",
+      body: lastTest ? (
         <div className="flex flex-col gap-1">
-          <p className="text-sm text-bruma">{lastTest.context}</p>
-          <p className="text-sm text-coral">{lastTest.warning}</p>
+          <p className="text-sm text-bruma">
+            {lastTest.form.symbol} · {lastTest.form.timeframe}
+            {lastTest.report.data_source === "synthetic" && " · datos sintéticos"}
+          </p>
+          {lastTest.report.warnings
+            .filter((warning) => warning.includes("sobreajuste"))
+            .map((warning) => (
+              <p key={warning} className="text-sm text-coral">
+                {warning}
+              </p>
+            ))}
         </div>
+      ) : (
+        <p className="text-sm text-bruma">Arma tus reglas y pruébalas en el Astillero.</p>
       ),
       href: "/laboratorio",
       cta: "Abrir el Laboratorio",
@@ -86,14 +111,14 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
       body: (
         <div className="flex flex-col gap-1">
           <p className="text-sm text-bruma">
-            Operaciones: {limits.trades} de {limits.maxTrades} permitidas
+            Operaciones: {today.trades} de {limits.maxTrades} permitidas
           </p>
           <p className="text-sm text-bruma">
             Pérdida máxima del día: {limits.maxDailyLossPct} % de la cuenta
           </p>
         </div>
       ),
-      href: "/disciplina",
+      href: "/bitacora",
       cta: "Ir a La Torre",
       link: "Ir a La Torre →",
     },
@@ -106,7 +131,7 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-linea pb-5">
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-2.5">
-            <Eyebrow>Mi panel</Eyebrow>
+            <Eyebrow>Hoy en la isla</Eyebrow>
             <Tag tone="lampara">Vista de ejemplo</Tag>
           </div>
           <h1 className="text-3xl font-bold lg:text-[36px]">
@@ -118,7 +143,7 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <Link href="/rol" className={buttonClasses("secondary", "px-4 py-2 text-sm")}>
+          <Link href="/empezar/camino" className={buttonClasses("secondary", "px-4 py-2 text-sm")}>
             Cambiar de camino
           </Link>
           <Button variant="secondary" className="px-4 py-2 text-sm" onClick={signOut}>
@@ -149,9 +174,10 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
 
         <Card className="flex flex-col justify-between gap-3 lg:col-span-4">
           <div className="flex flex-col gap-1">
-            <Eyebrow>Tu plan Gratis</Eyebrow>
+            <Eyebrow>Tu plan {plan.name}</Eyebrow>
             <p className="mt-1 font-title text-4xl font-bold">
-              {runs} <span className="text-lg font-normal text-bruma">de {PLACEHOLDERS.limit}</span>
+              {runs}{" "}
+              <span className="text-lg font-normal text-bruma">de {plan.limit("testsPerDay")}</span>
             </p>
             <span className="text-sm text-bruma">pruebas usadas hoy en el Laboratorio</span>
           </div>
@@ -182,6 +208,23 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
             “{quote}”
           </blockquote>
           <span className="text-xs text-bruma">Consejo de bitácora</span>
+        </Card>
+      </section>
+
+      <section aria-label="Hoy" className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <Card className="lg:col-span-4">
+          <Eyebrow>Racha de disciplina</Eyebrow>
+          <StreakText data={data} />
+          <Link href="/bitacora" className={LINK}>
+            Hacer el check-in →
+          </Link>
+        </Card>
+        <Card className="lg:col-span-8">
+          <Eyebrow>Hoy en el mercado · datos de ejemplo</Eyebrow>
+          <EventList events={events.filter((e) => e.dayOffset === 0 && e.impact === "alto")} />
+          <Link href="/mercado/calendario" className={LINK}>
+            Ver calendario →
+          </Link>
         </Card>
       </section>
 
