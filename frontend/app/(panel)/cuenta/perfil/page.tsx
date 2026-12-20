@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
-import { Card, Eyebrow } from "@/components/ui/Card";
+import { ComingSoon, Screen } from "@/components/layout/Screen";
 
 export const metadata: Metadata = { title: "Perfil" };
 
 export default function Page() {
   return (
-    <main className="flex flex-col gap-8 px-6 py-8 lg:px-10">
-      <header className="flex flex-col gap-2">
-        <Eyebrow>Tu cuenta</Eyebrow>
-        <h1 className="text-3xl font-bold">Perfil</h1>
-      </header>
-      <Card>
-        <p className="text-sm leading-relaxed text-bruma">
-          Próximamente. Aquí vas a ver y corregir tus datos.
-        </p>
-      </Card>
-    </main>
+    <Screen eyebrow="Tu cuenta" title="Perfil">
+      <ComingSoon>Aquí vas a ver y corregir tus datos.</ComingSoon>
+    </Screen>
   );
 }

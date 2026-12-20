@@ -51,3 +51,39 @@ export const RISK_TEXT = {
   watch:
     "Los avisos reflejan solo las reglas que escribiste. No son recomendaciones ni asesoría de inversión.",
 } as const;
+
+/** Pantallas dentro de cada sección del menú. */
+export const SUB_NAV = {
+  aprender: [
+    { href: "/aprender", label: "Rutas" },
+    { href: "/aprender/glosario", label: "Glosario" },
+    { href: "/aprender/plantillas", label: "Plantillas de Excel" },
+    { href: "/que-es-el-trading", label: "¿Qué es el trading?" },
+  ],
+  laboratorio: [
+    { href: "/laboratorio", label: "Resumen" },
+    { href: "/laboratorio/nueva", label: "Nueva prueba" },
+    { href: "/laboratorio/estrategias", label: "Mis estrategias" },
+    { href: "/laboratorio/plantillas", label: "Estrategias de ejemplo" },
+    { href: "/mercados", label: "Mercados" },
+  ],
+  vigilancia: [
+    { href: "/vigilancia", label: "Mis vigilias" },
+    { href: "/vigilancia/nueva", label: "Nueva vigilia" },
+    { href: "/mercado/calendario", label: "Calendario" },
+    { href: "/mercados", label: "Mercados" },
+  ],
+  bitacora: [
+    { href: "/bitacora", label: "Hoy" },
+    { href: "/bitacora/diario", label: "Diario" },
+    { href: "/bitacora/revision", label: "Revisión semanal" },
+  ],
+} as const;
+
+/** Rutas de aprendizaje; sus lecciones llegan con los datos de cursos. */
+export const LEARNING_PATHS = [
+  { id: "1", title: "Antes de arriesgar un peso", level: "Principiante" },
+  { id: "2", title: "Probar con método", level: "Intermedio" },
+  { id: "3", title: "Mente y disciplina", level: "Psicotrading" },
+  { id: "4", title: "Tus reglas vigilando", level: "Avanzado" },
+] as const;

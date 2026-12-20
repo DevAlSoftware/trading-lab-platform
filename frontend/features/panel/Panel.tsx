@@ -118,7 +118,7 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <Link href="/rol" className={buttonClasses("secondary", "px-4 py-2 text-sm")}>
+          <Link href="/empezar/camino" className={buttonClasses("secondary", "px-4 py-2 text-sm")}>
             Cambiar de camino
           </Link>
           <Button variant="secondary" className="px-4 py-2 text-sm" onClick={signOut}>

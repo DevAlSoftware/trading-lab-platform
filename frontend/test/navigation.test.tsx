@@ -37,11 +37,10 @@ describe("menú principal", () => {
     expect(current.map((l) => l.getAttribute("href"))).toEqual(["/aprender", "/aprender"]);
   });
 
-  it("salir cierra la sesión y vuelve al inicio", () => {
+  it("salir cierra la sesión", () => {
     signIn("Ana", "ana@ejemplo.test");
     shell("/hoy");
     fireEvent.click(screen.getAllByText("Salir")[0]);
-    expect(router.push).toHaveBeenCalledWith("/");
     expect(getSession()).toBeNull();
   });
 

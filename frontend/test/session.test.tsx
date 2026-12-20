@@ -46,9 +46,9 @@ describe("redirección por rol", () => {
     expect(card.querySelector("a")?.getAttribute("href")).toBe(href);
   });
 
-  it("sin sesión, el panel manda a /entrar", () => {
+  it("sin sesión, el panel manda a /empezar", () => {
     render(<Panel {...PANEL_SUMMARY} courses={COURSES} />);
-    expect(router.replace).toHaveBeenCalledWith("/entrar");
+    expect(router.replace).toHaveBeenCalledWith("/empezar");
     expect(screen.queryByRole("heading")).toBeNull();
   });
 });

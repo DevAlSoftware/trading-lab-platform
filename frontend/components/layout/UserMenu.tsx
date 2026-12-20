@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { cn } from "@/components/ui/cn";
 import { signOut, useSession } from "@/lib/api/session";
 import { ACCOUNT_NAV } from "@/lib/brand";
@@ -12,7 +11,6 @@ const ITEM =
 /** Menú de usuario: se abre hacia abajo en la barra móvil y hacia arriba en el menú lateral. */
 export function UserMenu({ planName, placement }: { planName: string; placement: "up" | "down" }) {
   const session = useSession();
-  const router = useRouter();
 
   return (
     <details
@@ -44,16 +42,13 @@ export function UserMenu({ planName, placement }: { planName: string; placement:
           <button
             type="button"
             className={ITEM}
-            onClick={() => {
-              // Primero se sale de la zona privada, para que ella no mande a /entrar.
-              router.push("/");
-              signOut();
-            }}
+            // La zona privada se encarga de llevar al inicio.
+            onClick={signOut}
           >
             Salir
           </button>
         ) : (
-          <Link href="/entrar" className={ITEM}>
+          <Link href="/empezar" className={ITEM}>
             Entrar
           </Link>
         )}

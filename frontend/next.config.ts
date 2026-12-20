@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 // Rutas del menú anterior: enlaces guardados siguen funcionando.
 const MOVED = [
+  ["/entrar", "/empezar"],
+  ["/rol", "/empezar/camino"],
   ["/panel", "/hoy"],
   ["/cursos", "/aprender"],
   ["/cursos/:id", "/aprender/leccion/:id"],
