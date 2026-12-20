@@ -12,6 +12,7 @@ export const BRAND = {
 export const PLACEHOLDERS = {
   price: "[PRECIO]",
   limit: "[LÍMITE]",
+  duration: "[DURACIÓN]",
   company: "DevAl Software",
   contact: "hola@tradinglab.co",
   gateway: "pasarela local",
@@ -79,11 +80,3 @@ export const SUB_NAV = {
     { href: "/bitacora/revision", label: "Revisión semanal", feature: "journal" },
   ],
 } as const;
-
-/** Rutas de aprendizaje; sus lecciones llegan con los datos de cursos. */
-export const LEARNING_PATHS = [
-  { id: "1", title: "Antes de arriesgar un peso", level: "Principiante" },
-  { id: "2", title: "Probar con método", level: "Intermedio" },
-  { id: "3", title: "Mente y disciplina", level: "Psicotrading" },
-  { id: "4", title: "Tus reglas vigilando", level: "Avanzado" },
-] as const;

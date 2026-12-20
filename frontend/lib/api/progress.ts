@@ -6,7 +6,7 @@ import { parseStored, readStored, useStored, writeStored } from "@/lib/storage";
 
 const KEY = "faro.lessons";
 // La vista de ejemplo arranca con las dos primeras hechas, como en el diseño.
-const INITIAL = ["1", "2"];
+const INITIAL = ["1", "p1-2"];
 
 const isIds = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((id) => typeof id === "string");

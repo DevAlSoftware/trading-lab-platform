@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Card, Eyebrow } from "@/components/ui/Card";
 import { RiskNotice } from "@/components/ui/RiskNotice";
 
@@ -33,6 +34,9 @@ export default function DisciplinaPage() {
       </div>
 
       <RiskNotice variant="panel" />
+      <Link href="/aprender/ruta/3" className="text-sm font-semibold text-lampara hover:underline">
+        Aprende la teoría: ruta Mente y disciplina →
+      </Link>
     </main>
   );
 }

@@ -9,22 +9,20 @@ export function CourseTabs({
   completed,
 }: {
   courses: Course[];
-  currentId: string;
+  currentId?: string;
   recommendedId?: string;
   completed: string[];
 }) {
   return (
-    <nav aria-label="Ruta de cursos">
+    <nav aria-label="Rutas">
       <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {courses.map((course, index) => {
+        {courses.map((course) => {
           const done = course.lessons.filter((l) => completed.includes(l.id)).length;
-          // Cada curso se abre en su primera lección pendiente.
-          const next = course.lessons.find((l) => !completed.includes(l.id)) ?? course.lessons[0];
           const current = course.id === currentId;
           return (
             <li key={course.id}>
               <Link
-                href={`/aprender/leccion/${next.id}`}
+                href={`/aprender/ruta/${course.id}`}
                 aria-current={current ? "true" : undefined}
                 className={cn(
                   "flex h-full flex-col gap-1.5 rounded-card border bg-marea p-4 transition-colors",
@@ -32,7 +30,7 @@ export function CourseTabs({
                 )}
               >
                 <span className="text-xs font-semibold text-bahia">
-                  Curso {index + 1} · {course.level}
+                  Ruta {course.id} · {course.level}
                 </span>
                 <span className="font-title leading-snug font-bold">{course.title}</span>
                 <span className="mt-auto pt-1 text-xs text-bruma">

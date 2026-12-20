@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { CourseView } from "@/features/cursos/CourseView";
+import { RoutesView } from "@/features/cursos/RoutesView";
 import { getCourses } from "@/lib/api/courses";
 
-export const metadata: Metadata = { title: "Cursos" };
+export const metadata: Metadata = { title: "Aprender" };
 
 export default async function Page() {
-  return <CourseView courses={await getCourses()} />;
+  return <RoutesView courses={await getCourses()} />;
 }

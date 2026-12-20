@@ -33,7 +33,7 @@ Limitaciones conocidas:
 ## Front (`frontend/`)
 Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. El diseño actual NO se cambia: las
 pantallas nuevas se arman con los componentes existentes. Estructura y lógica: `ESTRUCTURA_FRONT.md`
-(reemplaza a briefs anteriores), por los pasos de su §9 y con visto bueno (hecho: pasos 1 a 3).
+(reemplaza a briefs anteriores), por los pasos de su §9 y con visto bueno (hecho: pasos 1 a 4).
 - Menú: `components/layout/AppShell.tsx` y `APP_NAV` en `lib/brand.ts`. Las rutas viejas redirigen
   (`next.config.ts`).
 - `app/` rutas, `components/ui` y `components/layout` base, `features/<espacio>`, `lib/`.
