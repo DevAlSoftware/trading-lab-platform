@@ -1,11 +1,6 @@
 import type { PanelSummary } from "@/lib/api/panel";
 
 export const PANEL_SUMMARY: PanelSummary = {
-  lastTest: {
-    name: "Cruce de medias 20/50",
-    context: "XAUUSD · H1 · datos sintéticos",
-    warning: "Aviso: ganó en la muestra pero no en la validación.",
-  },
   quote:
     "Una estrategia que solo funciona con los datos con que la armaste no es una estrategia: es un recuerdo.",
 };

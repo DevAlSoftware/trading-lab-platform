@@ -8,6 +8,7 @@ export const metadata: Metadata = { title: "Glosario" };
 export default async function Page() {
   return (
     <Screen eyebrow="El Puerto" title="Glosario">
+      <p className="text-sm text-bruma">Las definiciones son borradores pendientes de revisión.</p>
       <Card>
         <dl className="grid gap-4 sm:grid-cols-2">
           {(await getGlossary()).map(({ term, definition }) => (

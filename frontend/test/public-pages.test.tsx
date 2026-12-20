@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { Landing } from "@/features/landing/Landing";
 import { StyleGuide } from "@/features/identidad/StyleGuide";
 import { Plans } from "@/features/planes/Plans";
+import WhatIsTrading from "@/app/que-es-el-trading/page";
 import { PLACEHOLDERS } from "@/lib/brand";
 import { PLANS } from "@/lib/plans";
 
@@ -12,6 +13,22 @@ describe("páginas públicas", () => {
   it("la landing muestra el aviso de riesgo", () => {
     render(<Landing />);
     expect(screen.getByRole("note").textContent).toContain("no es asesoría de inversión");
+  });
+
+  it("la página para novatos avisa el riesgo, no promete y lleva a empezar", async () => {
+    render(await WhatIsTrading());
+    expect(screen.getByRole("note").textContent).toContain("no es asesoría de inversión");
+    expect(screen.getByRole("link", { name: "Empezar en 1 minuto" }).getAttribute("href")).toBe(
+      "/empezar",
+    );
+    expect(screen.getByText("Borrador pendiente de revisión")).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/garantizad|sin riesgo|gana dinero/i);
+  });
+
+  it("la landing enlaza a la página para novatos", () => {
+    render(<Landing />);
+    const link = screen.getByRole("link", { name: "¿Qué es el trading?" });
+    expect(link.getAttribute("href")).toBe("/que-es-el-trading");
   });
 
   it("los planes no inventan precios ni límites", () => {

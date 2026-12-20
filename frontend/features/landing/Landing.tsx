@@ -79,7 +79,13 @@ export function Landing() {
                 </Link>
               </div>
               <span className="text-sm text-bruma">
-                Plan gratis: {PLACEHOLDERS.limit} pruebas al día. Sin tarjeta.
+                Plan gratis: {PLACEHOLDERS.limit} pruebas al día con oro. Sin tarjeta.{" "}
+                <Link
+                  href="/que-es-el-trading"
+                  className="font-semibold text-lampara hover:underline"
+                >
+                  ¿Qué es el trading?
+                </Link>
               </span>
             </div>
 

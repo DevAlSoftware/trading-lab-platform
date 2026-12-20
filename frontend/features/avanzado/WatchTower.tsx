@@ -41,8 +41,8 @@ export function WatchTower() {
       <p className="rounded-notice border border-lampara px-[18px] py-3.5 text-sm leading-normal">
         <strong className="text-lampara">Pantalla de diseño.</strong> Los avisos en vivo necesitan
         un proveedor de datos de mercado y revisión legal antes de abrirse al público. Por ahora
-        esta zona funciona en <strong>modo práctica</strong>: repasa datos históricos como si fueran
-        en vivo.
+        esta zona funciona en <strong>modo práctica</strong>: los avisos que ves son de ejemplo y no
+        salen de datos de mercado.
       </p>
 
       <div className="flex flex-wrap items-start gap-5">

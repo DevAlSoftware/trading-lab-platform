@@ -13,6 +13,7 @@ import type { PanelSummary } from "@/lib/api/panel";
 import { useCompletedLessons } from "@/lib/api/progress";
 import type { CalendarEvent } from "@/lib/api/calendar";
 import { dayStatus, useDiscipline } from "@/lib/api/discipline";
+import { useTests } from "@/lib/api/library";
 import { usePlan } from "@/lib/api/plan";
 import { signOut } from "@/lib/api/session";
 import { useRunsToday } from "@/lib/api/usage";
@@ -30,12 +31,12 @@ function greeting(hour: number) {
 export function Panel({
   courses,
   events,
-  lastTest,
   quote,
 }: PanelSummary & { courses: Course[]; events: CalendarEvent[] }) {
   const completed = useCompletedLessons();
   const session = useRequireSession();
   const runs = useRunsToday();
+  const lastTest = useTests()?.[0];
   const data = useDiscipline();
   const plan = usePlan();
 
@@ -81,12 +82,23 @@ export function Panel({
     {
       id: "estratega",
       eyebrow: "El Astillero · Última prueba",
-      title: lastTest.name,
-      body: (
+      title: lastTest?.form.name ?? "Todavía no has probado nada",
+      body: lastTest ? (
         <div className="flex flex-col gap-1">
-          <p className="text-sm text-bruma">{lastTest.context}</p>
-          <p className="text-sm text-coral">{lastTest.warning}</p>
+          <p className="text-sm text-bruma">
+            {lastTest.form.symbol} · {lastTest.form.timeframe}
+            {lastTest.report.data_source === "synthetic" && " · datos sintéticos"}
+          </p>
+          {lastTest.report.warnings
+            .filter((warning) => warning.includes("sobreajuste"))
+            .map((warning) => (
+              <p key={warning} className="text-sm text-coral">
+                {warning}
+              </p>
+            ))}
         </div>
+      ) : (
+        <p className="text-sm text-bruma">Arma tus reglas y pruébalas en el Astillero.</p>
       ),
       href: "/laboratorio",
       cta: "Abrir el Laboratorio",

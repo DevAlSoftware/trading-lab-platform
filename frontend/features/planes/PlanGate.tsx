@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Screen } from "@/components/layout/Screen";
 import { Card } from "@/components/ui/Card";
 import { cn } from "@/components/ui/cn";
 import { LockIcon } from "@/components/ui/LockIcon";
@@ -28,16 +29,26 @@ export function PlanGate({
   feature,
   noticeClassName,
   requireFull,
+  lockedScreen,
   children,
 }: {
   feature: Feature;
   noticeClassName?: string;
   /** La vista previa del plan no muestra el contenido. */
   requireFull?: boolean;
+  /** Encabezado cuando la puerta es toda la pantalla y el plan no la abre. */
+  lockedScreen?: { eyebrow: string; title: string };
   children: React.ReactNode;
 }) {
   const access = usePlan().can(feature);
   if (access === "yes") return children;
+  if (access === "no" && lockedScreen) {
+    return (
+      <Screen {...lockedScreen}>
+        <LockNotice feature={feature} />
+      </Screen>
+    );
+  }
   return (
     <>
       <div className={noticeClassName}>

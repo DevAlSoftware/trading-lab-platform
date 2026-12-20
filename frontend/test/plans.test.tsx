@@ -25,6 +25,16 @@ describe("candados por plan", () => {
     expect(screen.getByRole("link").getAttribute("href")).toBe("/planes");
   });
 
+  it("una pantalla entera bloqueada conserva su título", () => {
+    render(
+      <PlanGate feature="watch" lockedScreen={{ eyebrow: "La Vigía", title: "Guardia" }}>
+        contenido
+      </PlanGate>,
+    );
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Guardia");
+    expect(screen.queryByText("contenido")).toBeNull();
+  });
+
   it("vista previa: candado y contenido", () => {
     dev("navegante");
     watch();

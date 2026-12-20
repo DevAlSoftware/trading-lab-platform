@@ -53,6 +53,14 @@ describe("redirección por rol", () => {
   });
 });
 
+describe("última prueba en Hoy", () => {
+  it("no muestra ninguna inventada", () => {
+    signIn("Ana", "ana@ejemplo.test");
+    render(<Panel {...PANEL_SUMMARY} courses={COURSES} events={[]} />);
+    expect(screen.getByText("Todavía no has probado nada")).toBeTruthy();
+  });
+});
+
 describe("contador de pruebas del plan gratis", () => {
   it("cuenta las de hoy y se reinicia al otro día", () => {
     vi.useFakeTimers();

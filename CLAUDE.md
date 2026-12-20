@@ -33,7 +33,7 @@ Limitaciones conocidas:
 ## Front (`frontend/`)
 Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. El diseño actual NO se cambia: las
 pantallas nuevas se arman con los componentes existentes. Estructura y lógica: `ESTRUCTURA_FRONT.md`
-(reemplaza a briefs anteriores), por los pasos de su §9 y con visto bueno (hecho: pasos 1 a 6).
+(reemplaza a briefs anteriores), por los pasos de su §9 y con visto bueno (hecho: pasos 1 a 7).
 - Menú: `components/layout/AppShell.tsx` y `APP_NAV` en `lib/brand.ts`. Las rutas viejas redirigen
   (`next.config.ts`).
 - `app/` rutas, `components/ui` y `components/layout` base, `features/<espacio>`, `lib/`.
@@ -42,6 +42,9 @@ pantallas nuevas se arman con los componentes existentes. Estructura y lógica: 
   El selector de plan de `/cuenta/plan` solo existe con `npm run dev`.
 - Estrategias y últimas 5 pruebas en localStorage (`lib/api/library.ts`); lo importado se valida
   con `features/laboratorio/parse.ts`.
+- Pendiente de definir: precios, límites, duraciones, lecciones gratis (hoy 3, provisional) y la
+  lista de mercados "próximamente". Pendiente de revisión experta: textos de lecciones, glosario y
+  `/que-es-el-trading`.
 - Bitácora en `lib/api/discipline.ts` (racha con 1 escudo, límites del día) y calendario de
   EJEMPLO detrás de `lib/api/calendar.ts`.
 - Sesión y contador SIMULADOS en `lib/api` (localStorage); las rutas privadas van en `app/(panel)/` y sin sesión mandan a `/empezar`.
