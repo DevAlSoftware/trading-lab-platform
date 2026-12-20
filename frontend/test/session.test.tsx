@@ -41,13 +41,13 @@ describe("redirección por rol", () => {
   ])("el panel destaca el paso de %s", (id, href) => {
     signIn("Ana", "ana@ejemplo.test");
     setRole(id);
-    render(<Panel {...PANEL_SUMMARY} courses={COURSES} />);
+    render(<Panel {...PANEL_SUMMARY} courses={COURSES} events={[]} />);
     const card = screen.getByText("Tu siguiente paso recomendado").closest("div")!.parentElement!;
     expect(card.querySelector("a")?.getAttribute("href")).toBe(href);
   });
 
   it("sin sesión, el panel manda a /empezar", () => {
-    render(<Panel {...PANEL_SUMMARY} courses={COURSES} />);
+    render(<Panel {...PANEL_SUMMARY} courses={COURSES} events={[]} />);
     expect(router.replace).toHaveBeenCalledWith("/empezar");
     expect(screen.queryByRole("heading")).toBeNull();
   });
@@ -60,13 +60,13 @@ describe("contador de pruebas del plan gratis", () => {
     signIn("Ana", "ana@ejemplo.test");
     registerRun();
     registerRun();
-    render(<Panel {...PANEL_SUMMARY} courses={COURSES} />);
+    render(<Panel {...PANEL_SUMMARY} courses={COURSES} events={[]} />);
     expect(screen.getByText("pruebas usadas hoy en el Laboratorio")).toBeTruthy();
     expect(document.body.textContent).toContain("2 de [LÍMITE]");
 
     cleanup();
     vi.setSystemTime(new Date(2026, 0, 2, 10));
-    render(<Panel {...PANEL_SUMMARY} courses={COURSES} />);
+    render(<Panel {...PANEL_SUMMARY} courses={COURSES} events={[]} />);
     expect(document.body.textContent).toContain("0 de [LÍMITE]");
   });
 });

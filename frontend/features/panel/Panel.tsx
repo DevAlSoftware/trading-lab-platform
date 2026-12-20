@@ -5,10 +5,14 @@ import { Button, buttonClasses } from "@/components/ui/Button";
 import { Card, Eyebrow } from "@/components/ui/Card";
 import { RiskNotice } from "@/components/ui/RiskNotice";
 import { Tag } from "@/components/ui/Tag";
+import { StreakText } from "@/features/bitacora/Today";
+import { EventList } from "@/features/mercado/Calendar";
 import { useRequireSession } from "@/features/cuenta/useRequireSession";
 import type { Course } from "@/lib/api/courses";
 import type { PanelSummary } from "@/lib/api/panel";
 import { useCompletedLessons } from "@/lib/api/progress";
+import type { CalendarEvent } from "@/lib/api/calendar";
+import { dayStatus, useDiscipline } from "@/lib/api/discipline";
 import { usePlan } from "@/lib/api/plan";
 import { signOut } from "@/lib/api/session";
 import { useRunsToday } from "@/lib/api/usage";
@@ -23,14 +27,22 @@ function greeting(hour: number) {
   return "Buenas noches";
 }
 
-export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { courses: Course[] }) {
+export function Panel({
+  courses,
+  events,
+  lastTest,
+  quote,
+}: PanelSummary & { courses: Course[]; events: CalendarEvent[] }) {
   const completed = useCompletedLessons();
   const session = useRequireSession();
   const runs = useRunsToday();
+  const data = useDiscipline();
   const plan = usePlan();
 
   // Sin sesión no se pinta nada: así la hora solo se lee en el navegador.
-  if (!session) return null;
+  if (!session || !data) return null;
+  const today = dayStatus(data);
+  const { limits } = data;
 
   const role = findRole(session.role);
   const course = courses.find((c) => c.id === role?.courseId) ?? courses[0];
@@ -87,7 +99,7 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
       body: (
         <div className="flex flex-col gap-1">
           <p className="text-sm text-bruma">
-            Operaciones: {limits.trades} de {limits.maxTrades} permitidas
+            Operaciones: {today.trades} de {limits.maxTrades} permitidas
           </p>
           <p className="text-sm text-bruma">
             Pérdida máxima del día: {limits.maxDailyLossPct} % de la cuenta
@@ -184,6 +196,23 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
             “{quote}”
           </blockquote>
           <span className="text-xs text-bruma">Consejo de bitácora</span>
+        </Card>
+      </section>
+
+      <section aria-label="Hoy" className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <Card className="lg:col-span-4">
+          <Eyebrow>Racha de disciplina</Eyebrow>
+          <StreakText data={data} />
+          <Link href="/bitacora" className={LINK}>
+            Hacer el check-in →
+          </Link>
+        </Card>
+        <Card className="lg:col-span-8">
+          <Eyebrow>Hoy en el mercado · datos de ejemplo</Eyebrow>
+          <EventList events={events.filter((e) => e.dayOffset === 0 && e.impact === "alto")} />
+          <Link href="/mercado/calendario" className={LINK}>
+            Ver calendario →
+          </Link>
         </Card>
       </section>
 

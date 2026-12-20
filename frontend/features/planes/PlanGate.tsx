@@ -27,10 +27,13 @@ export function LockNotice({ feature, className }: { feature: Feature; className
 export function PlanGate({
   feature,
   noticeClassName,
+  requireFull,
   children,
 }: {
   feature: Feature;
   noticeClassName?: string;
+  /** La vista previa del plan no muestra el contenido. */
+  requireFull?: boolean;
   children: React.ReactNode;
 }) {
   const access = usePlan().can(feature);
@@ -40,7 +43,7 @@ export function PlanGate({
       <div className={noticeClassName}>
         <LockNotice feature={feature} />
       </div>
-      {access === "preview" && children}
+      {access === "preview" && !requireFull && children}
     </>
   );
 }
