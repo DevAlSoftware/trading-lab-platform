@@ -1,4 +1,4 @@
-import { COURSE } from "@/lib/mocks/courses";
+import { COURSES } from "@/lib/mocks/courses";
 
 export interface Lesson {
   id: string;
@@ -7,13 +7,13 @@ export interface Lesson {
 }
 
 export interface Course {
+  id: string;
   title: string;
-  totalLessons: number;
+  level: string;
   lessons: Lesson[];
-  upcoming: string[];
 }
 
 // Simulado.
-export async function getCourse(): Promise<Course> {
-  return COURSE;
+export async function getCourses(): Promise<Course[]> {
+  return COURSES;
 }

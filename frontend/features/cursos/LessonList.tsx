@@ -11,7 +11,7 @@ export function LessonList({
   currentId: string;
   completed: string[];
 }) {
-  const remaining = course.totalLessons - course.lessons.length;
+  const done = course.lessons.filter((l) => completed.includes(l.id)).length;
 
   return (
     <nav
@@ -21,7 +21,7 @@ export function LessonList({
       <div className="flex items-center justify-between px-1">
         <h2 className="text-lg font-bold">Contenido del curso</h2>
         <span className="text-xs text-bruma">
-          {completed.length}/{course.totalLessons}
+          {done}/{course.lessons.length}
         </span>
       </div>
 
@@ -59,12 +59,6 @@ export function LessonList({
           );
         })}
       </ol>
-
-      {remaining > 0 && (
-        <p className="border-t border-linea px-1 pt-3 text-xs text-bruma">
-          + {remaining} lecciones adicionales en preparación.
-        </p>
-      )}
     </nav>
   );
 }

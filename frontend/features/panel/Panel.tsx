@@ -12,6 +12,7 @@ import { useCompletedLessons } from "@/lib/api/progress";
 import { signOut } from "@/lib/api/session";
 import { useRunsToday } from "@/lib/api/usage";
 import { PLACEHOLDERS } from "@/lib/brand";
+import { findRole } from "@/lib/roles";
 
 const LINK =
   "mt-auto inline-flex items-center gap-1 pt-2 text-sm font-semibold text-lampara hover:underline";
@@ -22,7 +23,7 @@ function greeting(hour: number) {
   return "Buenas noches";
 }
 
-export function Panel({ course, lastTest, limits, quote }: PanelSummary & { course: Course }) {
+export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { courses: Course[] }) {
   const completed = useCompletedLessons();
   const session = useRequireSession();
   const runs = useRunsToday();
@@ -30,7 +31,75 @@ export function Panel({ course, lastTest, limits, quote }: PanelSummary & { cour
   // Sin sesión no se pinta nada: así la hora solo se lee en el navegador.
   if (!session) return null;
 
+  const role = findRole(session.role);
+  const course = courses.find((c) => c.id === role?.courseId) ?? courses[0];
   const pending = course.lessons.findIndex((l) => !completed.includes(l.id));
+  const done = course.lessons.filter((l) => completed.includes(l.id)).length;
+
+  // Las tres zonas; la del perfil va destacada arriba y las otras dos abajo.
+  const zones = [
+    {
+      id: "explorador",
+      eyebrow: "El Puerto · Continuar aprendizaje",
+      title:
+        pending === -1
+          ? `Terminaste las lecciones de ${course.title}`
+          : `Lección ${pending + 1}: ${course.lessons[pending].title}`,
+      body: (
+        <div className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-bruma">
+            <span>{course.title}</span>
+            <span className="font-medium text-espuma">
+              {done} de {course.lessons.length} lecciones
+            </span>
+          </div>
+          <progress
+            className="h-2.5 w-full appearance-none overflow-hidden rounded-full bg-noche [&::-moz-progress-bar]:bg-bahia [&::-webkit-progress-bar]:bg-noche [&::-webkit-progress-value]:bg-bahia"
+            value={done}
+            max={course.lessons.length}
+            aria-label="Avance del curso"
+          />
+        </div>
+      ),
+      href: "/cursos",
+      cta: "Seguir aprendiendo",
+      link: "Ir a El Puerto →",
+    },
+    {
+      id: "estratega",
+      eyebrow: "El Astillero · Última prueba",
+      title: lastTest.name,
+      body: (
+        <div className="flex flex-col gap-1">
+          <p className="text-sm text-bruma">{lastTest.context}</p>
+          <p className="text-sm text-coral">{lastTest.warning}</p>
+        </div>
+      ),
+      href: "/laboratorio",
+      cta: "Abrir el Laboratorio",
+      link: "Abrir en el Laboratorio →",
+    },
+    {
+      id: "disciplinado",
+      eyebrow: "La Torre · Disciplina hoy",
+      title: "Límites de sesión",
+      body: (
+        <div className="flex flex-col gap-1">
+          <p className="text-sm text-bruma">
+            Operaciones: {limits.trades} de {limits.maxTrades} permitidas
+          </p>
+          <p className="text-sm text-bruma">
+            Pérdida máxima del día: {limits.maxDailyLossPct} % de la cuenta
+          </p>
+        </div>
+      ),
+      href: "/disciplina",
+      cta: "Ir a La Torre",
+      link: "Ir a La Torre →",
+    },
+  ];
+  // Sin perfil elegido se empieza por El Puerto.
+  const main = zones.find((z) => z.id === role?.id) ?? zones[0];
 
   return (
     <main className="flex min-h-full flex-col gap-7 px-6 py-8 lg:px-10">
@@ -60,34 +129,20 @@ export function Panel({ course, lastTest, limits, quote }: PanelSummary & { cour
 
       {/* Fila superior: Progreso del curso + Uso del plan */}
       <section aria-label="Progreso principal" className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <Card className="flex flex-col justify-between gap-4 lg:col-span-8">
+        <Card accent="lampara" className="flex flex-col justify-between gap-4 lg:col-span-8">
           <div className="flex flex-col gap-2">
-            <Eyebrow>El Puerto · Continuar aprendizaje</Eyebrow>
-            <h2 className="text-2xl font-bold">
-              {pending === -1
-                ? "Terminaste las lecciones disponibles"
-                : `Lección ${pending + 1}: ${course.lessons[pending].title}`}
-            </h2>
+            <span className="text-sm font-semibold text-lampara">
+              Tu siguiente paso recomendado
+            </span>
+            <Eyebrow>{main.eyebrow}</Eyebrow>
+            <h2 className="text-2xl font-bold">{main.title}</h2>
           </div>
 
-          <div className="flex flex-col gap-2">
-            <div className="flex items-center justify-between text-sm text-bruma">
-              <span>Avance del módulo</span>
-              <span className="font-medium text-espuma">
-                {completed.length} de {course.totalLessons} lecciones
-              </span>
-            </div>
-            <progress
-              className="h-2.5 w-full appearance-none overflow-hidden rounded-full bg-noche [&::-moz-progress-bar]:bg-bahia [&::-webkit-progress-bar]:bg-noche [&::-webkit-progress-value]:bg-bahia"
-              value={completed.length}
-              max={course.totalLessons}
-              aria-label="Avance del curso"
-            />
-          </div>
+          {main.body}
 
           <div className="pt-1">
-            <Link href="/cursos" className={buttonClasses("primary", "inline-flex")}>
-              Seguir aprendiendo
+            <Link href={main.href} className={buttonClasses("primary", "inline-flex")}>
+              {main.cta}
             </Link>
           </div>
         </Card>
@@ -108,29 +163,18 @@ export function Panel({ course, lastTest, limits, quote }: PanelSummary & { cour
 
       {/* Fila inferior: Accesos rápidos a Astillero, Torre y consejo de Mara */}
       <section aria-label="Accesos rápidos" className="grid grid-cols-1 gap-5 md:grid-cols-3">
-        <Card className="flex flex-col gap-2">
-          <Eyebrow>El Astillero · Última prueba</Eyebrow>
-          <h2 className="text-xl font-bold">{lastTest.name}</h2>
-          <p className="text-sm text-bruma">{lastTest.context}</p>
-          <p className="text-sm text-coral">{lastTest.warning}</p>
-          <Link href="/laboratorio" className={LINK}>
-            Abrir en el Laboratorio →
-          </Link>
-        </Card>
-
-        <Card className="flex flex-col gap-2">
-          <Eyebrow>La Torre · Disciplina hoy</Eyebrow>
-          <h2 className="text-xl font-bold">Límites de sesión</h2>
-          <p className="text-sm text-bruma">
-            Operaciones: {limits.trades} de {limits.maxTrades} permitidas
-          </p>
-          <p className="text-sm text-bruma">
-            Pérdida máxima del día: {limits.maxDailyLossPct} % de la cuenta
-          </p>
-          <Link href="/disciplina" className={LINK}>
-            Ir a La Torre →
-          </Link>
-        </Card>
+        {zones
+          .filter((zone) => zone !== main)
+          .map((zone) => (
+            <Card key={zone.id} className="flex flex-col gap-2">
+              <Eyebrow>{zone.eyebrow}</Eyebrow>
+              <h2 className="text-xl font-bold">{zone.title}</h2>
+              {zone.body}
+              <Link href={zone.href} className={LINK}>
+                {zone.link}
+              </Link>
+            </Card>
+          ))}
 
         <Card className="flex flex-col justify-between gap-3 bg-marea/70">
           <Eyebrow>Mara dice</Eyebrow>

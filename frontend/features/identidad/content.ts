@@ -3,19 +3,19 @@ export const SPACES = [
   {
     level: "Principiante",
     name: "El Puerto",
-    text: "Llegás de noche y Mara te enseña a leer el mar antes de zarpar. Aquí viven los cursos, el glosario y los ejercicios.",
+    text: "Llegas de noche y Mara te enseña a leer el mar antes de zarpar. Aquí viven los cursos, el glosario y los ejercicios.",
     where: "Cursos",
   },
   {
     level: "Intermedio",
     name: "El Astillero",
-    text: "Armás tu estrategia como un barco y la probás con datos históricos antes de botarlo al agua.",
+    text: "Armas tu estrategia como un barco y la pruebas con datos históricos antes de botarlo al agua.",
     where: "Laboratorio",
   },
   {
     level: "Avanzado",
     name: "La Vigía",
-    text: "Dejás tus reglas de guardia: te avisan cuando se cumplen, y vos decidís cada operación.",
+    text: "Dejas tus reglas de guardia: te avisan cuando se cumplen, y tú decides cada operación.",
     where: "Nivel avanzado",
   },
   {
@@ -36,13 +36,13 @@ export const PALETTE = [
 ];
 
 export const WE_SAY = [
-  "“Probá tu estrategia con datos.”",
+  "“Prueba tu estrategia con datos.”",
   "“Los resultados pasados no garantizan nada.”",
-  "“Vos decidís cada operación.”",
+  "“Tú decides cada operación.”",
 ];
 
 export const WE_NEVER_SAY = [
   "Promesas de ganancias diarias.",
-  "“Comprá ahora” o señales seguras.",
+  "“Compra ahora” o señales seguras.",
   "Testimonios de plata ganada.",
 ];
