@@ -81,7 +81,7 @@ export function CourseView({ course, lessonId }: { course: Course; lessonId?: st
                     toggleLesson(lesson.id);
                   }}
                 >
-                  {done ? "Completada ✓" : "Marcar como hecha"}
+                  {done ? "Hecha ✓" : "Marcar como hecha"}
                 </Button>
               </div>
 
