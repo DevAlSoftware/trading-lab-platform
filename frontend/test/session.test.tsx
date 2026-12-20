@@ -62,11 +62,11 @@ describe("contador de pruebas del plan gratis", () => {
     registerRun();
     render(<Panel {...PANEL_SUMMARY} courses={COURSES} />);
     expect(screen.getByText("pruebas usadas hoy en el Laboratorio")).toBeTruthy();
-    expect(document.body.textContent).toContain("2 de 5");
+    expect(document.body.textContent).toContain("2 de [LÍMITE]");
 
     cleanup();
     vi.setSystemTime(new Date(2026, 0, 2, 10));
     render(<Panel {...PANEL_SUMMARY} courses={COURSES} />);
-    expect(document.body.textContent).toContain("0 de 5");
+    expect(document.body.textContent).toContain("0 de [LÍMITE]");
   });
 });

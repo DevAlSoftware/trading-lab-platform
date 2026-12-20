@@ -9,9 +9,9 @@ import { useRequireSession } from "@/features/cuenta/useRequireSession";
 import type { Course } from "@/lib/api/courses";
 import type { PanelSummary } from "@/lib/api/panel";
 import { useCompletedLessons } from "@/lib/api/progress";
+import { usePlan } from "@/lib/api/plan";
 import { signOut } from "@/lib/api/session";
 import { useRunsToday } from "@/lib/api/usage";
-import { PLACEHOLDERS } from "@/lib/brand";
 import { findRole } from "@/lib/roles";
 
 const LINK =
@@ -27,6 +27,7 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
   const completed = useCompletedLessons();
   const session = useRequireSession();
   const runs = useRunsToday();
+  const plan = usePlan();
 
   // Sin sesión no se pinta nada: así la hora solo se lee en el navegador.
   if (!session) return null;
@@ -149,9 +150,10 @@ export function Panel({ courses, lastTest, limits, quote }: PanelSummary & { cou
 
         <Card className="flex flex-col justify-between gap-3 lg:col-span-4">
           <div className="flex flex-col gap-1">
-            <Eyebrow>Tu plan Gratis</Eyebrow>
+            <Eyebrow>Tu plan {plan.name}</Eyebrow>
             <p className="mt-1 font-title text-4xl font-bold">
-              {runs} <span className="text-lg font-normal text-bruma">de {PLACEHOLDERS.limit}</span>
+              {runs}{" "}
+              <span className="text-lg font-normal text-bruma">de {plan.limit("testsPerDay")}</span>
             </p>
             <span className="text-sm text-bruma">pruebas usadas hoy en el Laboratorio</span>
           </div>

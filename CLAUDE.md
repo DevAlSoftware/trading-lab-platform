@@ -33,10 +33,13 @@ Limitaciones conocidas:
 ## Front (`frontend/`)
 Marca Faro Trading Lab. Next.js + TypeScript + Tailwind. El diseño actual NO se cambia: las
 pantallas nuevas se arman con los componentes existentes. Estructura y lógica: `ESTRUCTURA_FRONT.md`
-(reemplaza a briefs anteriores), por los pasos de su §9 y con visto bueno (hecho: menú y esqueleto de rutas, pasos 1 y 2).
+(reemplaza a briefs anteriores), por los pasos de su §9 y con visto bueno (hecho: pasos 1 a 3).
 - Menú: `components/layout/AppShell.tsx` y `APP_NAV` en `lib/brand.ts`. Las rutas viejas redirigen
   (`next.config.ts`).
 - `app/` rutas, `components/ui` y `components/layout` base, `features/<espacio>`, `lib/`.
+- Planes: matriz única en `lib/plans.ts`; las pantallas preguntan con `usePlan().can/limit`
+  (`lib/api/plan.ts`) o `PlanGate`, nunca por el nombre. Precios y límites son marcadores.
+  El selector de plan de `/cuenta/plan` solo existe con `npm run dev`.
 - Sesión y contador SIMULADOS en `lib/api` (localStorage); las rutas privadas van en `app/(panel)/` y sin sesión mandan a `/empezar`.
 - Nombres y textos de marca en `lib/brand.ts`; tokens de diseño en `app/globals.css`.
 - El Laboratorio usa la API real; si no responde muestra `lib/mocks/backtest.ts` como "datos de ejemplo".

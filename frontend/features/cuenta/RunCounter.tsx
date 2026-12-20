@@ -1,13 +1,14 @@
 "use client";
 
 import { useRunsToday } from "@/lib/api/usage";
-import { PLACEHOLDERS } from "@/lib/brand";
+import { usePlan } from "@/lib/api/plan";
 
 export function RunCounter() {
   const runs = useRunsToday();
+  const plan = usePlan();
   return (
     <p className="text-[13px] text-bruma">
-      Plan Gratis: {runs} de {PLACEHOLDERS.limit} pruebas hoy
+      Plan {plan.name}: {runs} de {plan.limit("testsPerDay")} pruebas hoy
     </p>
   );
 }

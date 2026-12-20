@@ -8,10 +8,10 @@ export const BRAND = {
   tagline: "Prueba tu estrategia antes de arriesgar un peso.",
 } as const;
 
-// Valores de etapa beta (ajustar antes de salir a producción).
+// Marcadores hasta definir los valores reales: precios y límites no se inventan.
 export const PLACEHOLDERS = {
-  price: "Por definir",
-  limit: "5",
+  price: "[PRECIO]",
+  limit: "[LÍMITE]",
   company: "DevAl Software",
   contact: "hola@tradinglab.co",
   gateway: "pasarela local",
@@ -22,7 +22,7 @@ export const APP_NAV = [
   { href: "/hoy", label: "Hoy", hint: "La isla" },
   { href: "/aprender", label: "Aprender", hint: "El Puerto" },
   { href: "/laboratorio", label: "Laboratorio", hint: "El Astillero" },
-  { href: "/vigilancia", label: "Vigilancia", hint: "La Vigía" },
+  { href: "/vigilancia", label: "Vigilancia", hint: "La Vigía", feature: "watch" },
   { href: "/bitacora", label: "Bitácora", hint: "La Torre" },
 ] as const;
 
@@ -57,7 +57,7 @@ export const SUB_NAV = {
   aprender: [
     { href: "/aprender", label: "Rutas" },
     { href: "/aprender/glosario", label: "Glosario" },
-    { href: "/aprender/plantillas", label: "Plantillas de Excel" },
+    { href: "/aprender/plantillas", label: "Plantillas de Excel", feature: "excelTemplates" },
     { href: "/que-es-el-trading", label: "¿Qué es el trading?" },
   ],
   laboratorio: [
@@ -69,14 +69,14 @@ export const SUB_NAV = {
   ],
   vigilancia: [
     { href: "/vigilancia", label: "Mis vigilias" },
-    { href: "/vigilancia/nueva", label: "Nueva vigilia" },
+    { href: "/vigilancia/nueva", label: "Nueva vigilia", feature: "watch" },
     { href: "/mercado/calendario", label: "Calendario" },
     { href: "/mercados", label: "Mercados" },
   ],
   bitacora: [
     { href: "/bitacora", label: "Hoy" },
-    { href: "/bitacora/diario", label: "Diario" },
-    { href: "/bitacora/revision", label: "Revisión semanal" },
+    { href: "/bitacora/diario", label: "Diario", feature: "journal" },
+    { href: "/bitacora/revision", label: "Revisión semanal", feature: "journal" },
   ],
 } as const;
 

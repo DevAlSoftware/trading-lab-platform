@@ -3,19 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/components/ui/cn";
+import { LockIcon } from "@/components/ui/LockIcon";
+import { usePlan } from "@/lib/api/plan";
 import { APP_NAV } from "@/lib/brand";
 import { Logo } from "./Logo";
 import { UserMenu } from "./UserMenu";
 
 /** Menú lateral en escritorio y barra inferior de cinco pestañas en móvil. */
-export function AppShell({
-  planName = "Gratis",
-  children,
-}: {
-  planName?: string;
-  children: React.ReactNode;
-}) {
+export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const plan = usePlan();
   const items = APP_NAV.map((item) => ({
     ...item,
     active: pathname === item.href || pathname.startsWith(`${item.href}/`),
@@ -32,7 +29,7 @@ export function AppShell({
 
       <header className="flex items-center justify-between gap-4 border-b border-linea px-5 py-4 lg:hidden">
         <Logo />
-        <UserMenu planName={planName} placement="down" />
+        <UserMenu planName={plan.name} placement="down" />
       </header>
 
       <aside className="sticky top-0 hidden h-screen w-[270px] shrink-0 flex-col justify-between border-r border-linea px-5 py-7 lg:flex">
@@ -53,8 +50,16 @@ export function AppShell({
                     : "text-bruma hover:bg-marea/50 hover:text-espuma",
                 )}
               >
-                <span className={cn("text-sm", item.active ? "font-semibold" : "font-medium")}>
+                <span
+                  className={cn(
+                    "flex items-center justify-between gap-2 text-sm",
+                    item.active ? "font-semibold" : "font-medium",
+                  )}
+                >
                   {item.label}
+                  {"feature" in item && plan.can(item.feature) !== "yes" && (
+                    <LockIcon label="Con candado" />
+                  )}
                 </span>
                 <span className="text-xs text-bruma/80">{item.hint}</span>
               </Link>
@@ -62,7 +67,7 @@ export function AppShell({
           </nav>
         </div>
         <div className="border-t border-linea pt-5">
-          <UserMenu planName={planName} placement="up" />
+          <UserMenu planName={plan.name} placement="up" />
         </div>
       </aside>
 

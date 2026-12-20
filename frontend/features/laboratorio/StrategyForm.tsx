@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { ChoiceGroup } from "@/components/ui/ChoiceGroup";
 import { FIELD } from "@/components/ui/field";
@@ -51,6 +52,7 @@ export function StrategyForm({
   instruments,
   indicators,
   running,
+  nasdaqLockedIn,
   onChange,
   onSubmit,
 }: {
@@ -58,6 +60,8 @@ export function StrategyForm({
   instruments: Instrument[];
   indicators: string[];
   running: boolean;
+  /** Nombre del plan que abre Nasdaq, si el actual no lo incluye. */
+  nasdaqLockedIn?: string;
   onChange: (next: FormState) => void;
   onSubmit: () => void;
 }) {
@@ -80,8 +84,14 @@ export function StrategyForm({
         options={instruments.map((i) => ({
           value: i.symbol,
           label: `${MARKETS[i.symbol] ?? i.name} · ${i.symbol}`,
+          locked: Boolean(nasdaqLockedIn) && i.symbol === "NAS100",
         }))}
       />
+      {nasdaqLockedIn && (
+        <Link href="/planes" className="-mt-3 text-sm font-semibold text-lampara hover:underline">
+          Nasdaq: disponible en {nasdaqLockedIn} →
+        </Link>
+      )}
       <ChoiceGroup
         label="Temporalidad"
         value={form.timeframe}

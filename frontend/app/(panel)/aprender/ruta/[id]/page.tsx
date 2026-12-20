@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ComingSoon, Screen } from "@/components/layout/Screen";
+import { PlanGate } from "@/features/planes/PlanGate";
 import { LEARNING_PATHS } from "@/lib/brand";
 
 type Props = { params: Promise<{ id: string }> };
@@ -23,7 +24,9 @@ export default async function Page({ params }: Props) {
   if (!path) notFound();
   return (
     <Screen eyebrow={`Ruta ${path.id} · ${path.level}`} title={path.title}>
-      <ComingSoon>Aquí va el camino de lecciones de esta ruta.</ComingSoon>
+      <PlanGate feature={path.id === "1" ? "beginnerPath" : "advancedPaths"}>
+        <ComingSoon>Aquí va el camino de lecciones de esta ruta.</ComingSoon>
+      </PlanGate>
     </Screen>
   );
 }

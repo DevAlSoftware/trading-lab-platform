@@ -3,8 +3,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { Landing } from "@/features/landing/Landing";
 import { StyleGuide } from "@/features/identidad/StyleGuide";
 import { Plans } from "@/features/planes/Plans";
-import { getPlanCatalog } from "@/lib/api/plans";
 import { PLACEHOLDERS } from "@/lib/brand";
+import { PLANS } from "@/lib/plans";
 
 afterEach(cleanup);
 
@@ -14,14 +14,15 @@ describe("páginas públicas", () => {
     expect(screen.getByRole("note").textContent).toContain("no es asesoría de inversión");
   });
 
-  it("los planes no inventan precios ni límites", async () => {
-    const catalog = await getPlanCatalog();
-    expect(catalog.plans.filter((p) => p.monthly).map((p) => p.price)).toEqual([
+  it("los planes no inventan precios ni límites", () => {
+    expect(PLANS.filter((p) => p.monthly).map((p) => p.price)).toEqual([
       PLACEHOLDERS.price,
       PLACEHOLDERS.price,
     ]);
-    render(<Plans {...catalog} />);
-    const row = screen.getByRole("rowheader", { name: "Pruebas al día" }).closest("tr")!;
+    render(<Plans />);
+    const row = screen
+      .getByRole("rowheader", { name: "Laboratorio: pruebas al día" })
+      .closest("tr")!;
     expect(within(row).getAllByText(PLACEHOLDERS.limit)).toHaveLength(3);
   });
 });

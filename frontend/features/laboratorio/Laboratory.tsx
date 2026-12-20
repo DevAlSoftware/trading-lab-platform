@@ -11,6 +11,8 @@ import {
   runBacktest,
   type BacktestReport,
 } from "@/lib/api";
+import { usePlan } from "@/lib/api/plan";
+import { unlockingPlan } from "@/lib/plans";
 import { registerRun } from "@/lib/api/usage";
 import { EXAMPLE_INDICATORS, EXAMPLE_INSTRUMENTS, EXAMPLE_REPORT } from "@/lib/mocks/backtest";
 import { Results } from "./Results";
@@ -23,7 +25,10 @@ interface Run {
 }
 
 export function Laboratory() {
-  const [form, setForm] = useState(INITIAL_STATE);
+  const [draft, setForm] = useState(INITIAL_STATE);
+  const hasNasdaq = usePlan().can("nasdaq") === "yes";
+  // Si el plan deja de incluir el mercado elegido, se vuelve al oro.
+  const form = hasNasdaq || draft.symbol !== "NAS100" ? draft : { ...draft, symbol: "XAUUSD" };
   // Si la API no responde, el formulario igual funciona con estas listas.
   const [instruments, setInstruments] = useState(EXAMPLE_INSTRUMENTS);
   const [indicators, setIndicators] = useState(EXAMPLE_INDICATORS);
@@ -80,6 +85,7 @@ export function Laboratory() {
             instruments={instruments}
             indicators={indicators}
             running={running}
+            nasdaqLockedIn={hasNasdaq ? undefined : unlockingPlan("nasdaq")?.name}
             onChange={setForm}
             onSubmit={submit}
           />
