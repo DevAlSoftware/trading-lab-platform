@@ -1,16 +1,8 @@
 import type { Metadata } from "next";
-import { ComingSoon, Screen } from "@/components/layout/Screen";
-import { RiskNotice } from "@/components/ui/RiskNotice";
+import { SavedResult } from "@/features/laboratorio/SavedTests";
 
 export const metadata: Metadata = { title: "Resultado" };
 
-export default function Page() {
-  return (
-    <Screen eyebrow="El Astillero" title="Resultado de la prueba">
-      <ComingSoon>
-        Aquí vas a ver una prueba guardada: prueba, validación y aviso de sobreajuste.
-      </ComingSoon>
-      <RiskNotice variant="results" />
-    </Screen>
-  );
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  return <SavedResult id={(await params).id} />;
 }

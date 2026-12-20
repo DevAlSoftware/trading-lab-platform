@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Screen } from "@/components/layout/Screen";
 import { buttonClasses } from "@/components/ui/Button";
-import { Card, Eyebrow } from "@/components/ui/Card";
+import { Card } from "@/components/ui/Card";
 import { RunCounter } from "@/features/cuenta/RunCounter";
+import { RecentTests } from "@/features/laboratorio/SavedTests";
 
 export const metadata: Metadata = { title: "Laboratorio" };
 
@@ -24,12 +25,7 @@ export default function Page() {
           </Link>
         </div>
       </Card>
-      <Card>
-        <Eyebrow>Últimas pruebas</Eyebrow>
-        <p className="text-sm text-bruma">
-          Próximamente. Aquí vas a ver las pruebas que guarde este navegador.
-        </p>
-      </Card>
+      <RecentTests />
     </Screen>
   );
 }

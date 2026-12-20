@@ -26,3 +26,8 @@ export function operandLabel(o: OperandDraft) {
 }
 
 export const joiner = (group: GroupDraft) => (group.mode === "all" ? "y" : "o");
+
+export const groupText = (group: GroupDraft) =>
+  group.conditions
+    .map((c) => `${operandLabel(c.left)} ${OPERATORS[c.op]} ${operandLabel(c.right)}`)
+    .join(` ${joiner(group)} `) || "Sin regla";
