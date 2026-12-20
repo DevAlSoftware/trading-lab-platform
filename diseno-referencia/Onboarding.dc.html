@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Faro: primer minuto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1B2B}
+a{color:#A9B8C6}a:hover{color:#F4F1EA}
+
+</style>
+</helmet>
+<div style="width:100%;box-sizing:border-box;background:#0B1B2B;color:#F4F1EA;font-family:'Inter',sans-serif;display:flex;flex-direction:column;align-items:center;padding:0 24px 56px">
+<div style="width:100%;max-width:1180px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px 0">
+<a href="Landing.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#F4F1EA"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 28 L14 10 H18 L20 28 Z" fill="#F4F1EA"/><rect x="13.2" y="16" width="5.6" height="3" fill="#0B1B2B"/><rect x="12.4" y="6" width="7.2" height="4" rx="1" fill="#F5B544"/><path d="M4 8 L11 8 M21 8 L28 8 M6 4 L11 6.5 M26 4 L21 6.5" stroke="#F5B544" stroke-width="1.4" stroke-linecap="round"/></svg><span style="font:700 22px 'Space Grotesk',sans-serif">Faro</span></a>
+<span style="font-size:14px;color:#A9B8C6">Tu primer minuto en la isla</span>
+</div>
+<div style="width:100%;max-width:1180px;display:flex;flex-direction:column;gap:12px;margin-bottom:28px"><h1 style="margin:0;font:700 44px/1.1 'Space Grotesk',sans-serif">Probemos una vela antes de explicarte nada</h1><span style="font-size:18px;line-height:1.5;color:#A9B8C6;max-width:720px">Sin registro todavía. Dos preguntas cortas y ya tenés tu primera luz.</span></div>
+<div style="width:100%;max-width:1180px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+<div style="flex:1 1 520px;min-width:0;background:#12283D;border:1px solid #23405A;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;gap:8px"><span style="width:36px;height:8px;border-radius:999px;background:#F5B544"></span><span style="width:12px;height:8px;border-radius:999px;background:#23405A"></span><span style="width:12px;height:8px;border-radius:999px;background:#23405A"></span><span style="margin-left:auto;font-size:13px;color:#A9B8C6">Paso 1 de 3</span></div>
+<span style="font:500 13px 'Inter',sans-serif;letter-spacing:0.12em;text-transform:uppercase;color:#3CC1B8">Una regla de ejemplo</span>
+<span style="font:700 24px/1.25 'Space Grotesk',sans-serif">Regla: “entrar cuando el promedio corto cruza hacia arriba del promedio largo”.</span>
+<div style="background:#0B1B2B;border:1px solid #23405A;border-radius:14px;padding:16px"><svg viewBox="0 0 460 220" width="100%" height="220" role="img" aria-label="Gráfico de velas con dos promedios móviles. El promedio corto cruza hacia arriba del largo en las últimas velas" style="display:block">
+<path d="M0 60 H460 M0 110 H460 M0 160 H460" stroke="#23405A" stroke-width="1"/>
+<path d="M40 140 V170" stroke="#F0735A" stroke-width="2"/><rect x="33" y="150" width="14" height="10" fill="#0B1B2B" stroke="#F0735A" stroke-width="2"/><path d="M74 142 V168" stroke="#3CC1B8" stroke-width="2"/><rect x="67" y="150" width="14" height="10" fill="#3CC1B8" stroke="#3CC1B8" stroke-width="2"/><path d="M108 145 V172" stroke="#F0735A" stroke-width="2"/><rect x="101" y="150" width="14" height="15" fill="#0B1B2B" stroke="#F0735A" stroke-width="2"/><path d="M142 152 V174" stroke="#3CC1B8" stroke-width="2"/><rect x="135" y="158" width="14" height="7" fill="#3CC1B8" stroke="#3CC1B8" stroke-width="2"/><path d="M176 152 V176" stroke="#F0735A" stroke-width="2"/><rect x="169" y="158" width="14" height="12" fill="#0B1B2B" stroke="#F0735A" stroke-width="2"/><path d="M210 156 V178" stroke="#3CC1B8" stroke-width="2"/><rect x="203" y="162" width="14" height="8" fill="#3CC1B8" stroke="#3CC1B8" stroke-width="2"/><path d="M244 144 V168" stroke="#3CC1B8" stroke-width="2"/><rect x="237" y="148" width="14" height="14" fill="#3CC1B8" stroke="#3CC1B8" stroke-width="2"/><path d="M278 132 V154" stroke="#3CC1B8" stroke-width="2"/><rect x="271" y="138" width="14" height="10" fill="#3CC1B8" stroke="#3CC1B8" stroke-width="2"/><path d="M312 130 V150" stroke="#F0735A" stroke-width="2"/><rect x="305" y="138" width="14" height="6" fill="#0B1B2B" stroke="#F0735A" stroke-width="2"/><path d="M346 122 V150" stroke="#3CC1B8" stroke-width="2"/><rect x="339" y="128" width="14" height="16" fill="#3CC1B8" stroke="#3CC1B8" stroke-width="2"/><path d="M380 108 V134" stroke="#3CC1B8" stroke-width="2"/><rect x="373" y="114" width="14" height="14" fill="#3CC1B8" stroke="#3CC1B8" stroke-width="2"/><path d="M414 106 V126" stroke="#F0735A" stroke-width="2"/><rect x="407" y="114" width="14" height="6" fill="#0B1B2B" stroke="#F0735A" stroke-width="2"/>
+<polyline points="40,160 74,160 108,162 142,163 176,164 210,162 244,156 278,148 312,142 346,134 380,124 414,116" fill="none" stroke="#F5B544" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="40,152 74,153 108,155 142,157 176,159 210,160 244,159 278,157 312,154 346,150 380,146 414,142" fill="none" stroke="#F4F1EA" stroke-width="3" stroke-dasharray="6 5" stroke-linejoin="round"/>
+<circle cx="278" cy="152" r="11" fill="none" stroke="#F5B544" stroke-width="2"/>
+</svg><div style="display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:#A9B8C6;margin-top:8px"><span><span style="display:inline-block;width:22px;height:3px;background:#F5B544;vertical-align:middle;margin-right:8px"></span>Promedio corto</span><span><span style="display:inline-block;width:22px;height:0;border-top:3px dashed #F4F1EA;vertical-align:middle;margin-right:8px"></span>Promedio largo</span><span>Datos de ejemplo</span></div></div>
+<span style="font:600 18px 'Inter',sans-serif">¿Se cumple la condición de la regla en el círculo marcado?</span>
+<div style="display:flex;flex-direction:column;gap:10px"><button style="min-height:52px;text-align:left;padding:14px 18px;border-radius:12px;font:600 16px 'Inter',sans-serif;background:#3CC1B8;color:#0B1B2B;border:0">Sí, el corto ya cruzó hacia arriba del largo</button><button style="min-height:52px;text-align:left;padding:14px 18px;border-radius:12px;font:600 16px 'Inter',sans-serif;background:#0B1B2B;color:#F4F1EA;border:1px solid #23405A">No, todavía está por debajo</button></div>
+</div>
+
+<div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div style="background:#12283D;border:1px solid #3CC1B8;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:8px;border-radius:999px;background:#23405A"></span><span style="width:36px;height:8px;border-radius:999px;background:#F5B544"></span><span style="width:12px;height:8px;border-radius:999px;background:#23405A"></span><span style="margin-left:auto;font-size:13px;color:#A9B8C6">Paso 2 de 3</span></div>
+<div style="display:flex;gap:16px;align-items:center"><span style="width:64px;height:64px;border-radius:50%;background:#F5B544;box-shadow:0 0 0 8px rgba(245,181,68,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="12.4" y="6" width="7.2" height="4" rx="1" fill="#0B1B2B"/><path d="M12 28 L14 10 H18 L20 28 Z" fill="#0B1B2B"/></svg></span><span style="display:flex;flex-direction:column;gap:2px"><span style="font:700 22px 'Space Grotesk',sans-serif">¡Primera luz encendida!</span><span style="font-size:14px;color:#A9B8C6">Leíste una regla sobre un gráfico real. Eso es todo el truco.</span></span></div>
+<span style="font-size:15px;line-height:1.55;color:#A9B8C6"><strong style="color:#F4F1EA">Mara:</strong> “Una regla es una condición que se cumple o no se cumple. En Faro vas a escribir las tuyas y probarlas con datos históricos. Nunca te vamos a decir qué comprar.”</span>
+</div>
+<div style="background:#12283D;border:1px solid #23405A;border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:8px;border-radius:999px;background:#23405A"></span><span style="width:12px;height:8px;border-radius:999px;background:#23405A"></span><span style="width:36px;height:8px;border-radius:999px;background:#F5B544"></span><span style="margin-left:auto;font-size:13px;color:#A9B8C6">Paso 3 de 3</span></div>
+<span style="font:700 22px 'Space Grotesk',sans-serif">¿Por dónde querés empezar?</span>
+<div style="display:flex;flex-direction:column;gap:10px">
+<a href="Hoy.dc.html" style="text-decoration:none;color:#F4F1EA;background:#0B1B2B;border:2px solid #F5B544;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:3px;box-sizing:border-box"><span style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#3CC1B8">Aprender</span><span style="font:700 18px 'Space Grotesk',sans-serif">Estoy empezando</span><span style="font-size:14px;line-height:1.45;color:#A9B8C6">Lecciones cortas desde cero.</span></a>
+<a href="Hoy.dc.html" style="text-decoration:none;color:#F4F1EA;background:#0B1B2B;border:1px solid #23405A;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:3px;box-sizing:border-box"><span style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#3CC1B8">Laboratorio</span><span style="font:700 18px 'Space Grotesk',sans-serif">Ya tengo una técnica</span><span style="font-size:14px;line-height:1.45;color:#A9B8C6">Escribila y probala con historia.</span></a>
+<a href="Hoy.dc.html" style="text-decoration:none;color:#F4F1EA;background:#0B1B2B;border:1px solid #23405A;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:3px;box-sizing:border-box"><span style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#3CC1B8">Vigilancia</span><span style="font:700 18px 'Space Grotesk',sans-serif">Quiero vigilar mis reglas</span><span style="font-size:14px;line-height:1.45;color:#A9B8C6">Avisos con reglas que vos definís.</span></a>
+<a href="Hoy.dc.html" style="text-decoration:none;color:#F4F1EA;background:#0B1B2B;border:1px solid #23405A;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:3px;box-sizing:border-box"><span style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#3CC1B8">Bitácora</span><span style="font:700 18px 'Space Grotesk',sans-serif">Quiero operar con más calma</span><span style="font-size:14px;line-height:1.45;color:#A9B8C6">Diario, límites y psicotrading.</span></a>
+</div>
+<span style="font-size:13px;color:#A9B8C6">Podés cambiarlo cuando quieras. Las cuatro zonas siempre están en el menú.</span>
+</div>
+</div>
+</div>
+<div style="width:100%;max-width:1180px;margin-top:28px;display:flex;flex-direction:column;gap:14px">
+<div style="background:#12283D;border:1px solid #23405A;border-radius:18px;padding:22px 26px;display:flex;flex-wrap:wrap;align-items:center;gap:18px;justify-content:space-between"><span style="font-size:16px;line-height:1.5;max-width:640px"><strong>Guardá tu progreso.</strong> Creá tu cuenta gratis para conservar tu luz y seguir mañana donde quedaste.</span><div style="display:flex;flex-wrap:wrap;gap:12px"><a href="Hoy.dc.html" style="display:inline-block;text-align:center;text-decoration:none;background:#F5B544;color:#0B1B2B;font-weight:600;font-size:16px;padding:14px 26px;border-radius:12px;">Crear cuenta gratis</a><a href="Hoy.dc.html" style="display:inline-block;text-align:center;text-decoration:none;color:#F4F1EA;border:1px solid #23405A;font-weight:600;font-size:16px;padding:13px 24px;border-radius:12px;">Ya tengo cuenta</a></div></div>
+<span style="font-size:13px;line-height:1.6;color:#A9B8C6">Al crear tu cuenta aceptás el tratamiento de tus datos según la Ley 1581 de 2012. [ENLACE a política de datos] · [ENLACE a términos]</span>
+<div style="border:1px solid #F0735A;border-radius:12px;padding:16px 20px;font-size:14px;line-height:1.5"><strong style="color:#F0735A">Aviso de riesgo.</strong> Las plantillas, simulaciones y resultados de Faro son educativos. No garantizan resultados futuros.</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
